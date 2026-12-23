@@ -7,7 +7,8 @@ Draftul din 23.12.2026 este public la <https://liviunastasescu.github.io/timeclo
 ## Ce s-a schimbat la 23.12.2026
 
 - Secțiunea „În Timeclocking” este actualizată în toate cele 30 de fișe.
-- A apărut fișa `reguli-de-calcul`: opțiunile firmei și trecerea la un export nou. Sunt acum 31 de fișe.
+- A apărut fișa `reguli-de-calcul`: opțiunile firmei și trecerea la un export nou.
+- A apărut fișa `fereastra-pontaj`: încărcarea automată a lunii, culorile, legenda și majusculele din Excelul pontajului. Sunt acum 32 de fișe.
 - Ghidul explică etichetele și cum recunoști versiunea nouă.
 - „Ce trebuie confirmat” spune și ce variantă folosește aplicația până la răspuns.
 - Regulile legale, exemplele, ID-urile și sursele existente nu s-au schimbat. S-au adăugat două linkuri oficiale: structura Declarației 112 (ANAF) și Codul muncii cu textul din 27.04.2026 (Ministerul Muncii).
@@ -71,7 +72,7 @@ Aplicația poate deschide direct o fișă, prin adresa manualului urmată de ID.
 | Concediul medical | `concediu-medical`, `medical-zi-neplatita`, `medical-coduri` |
 | REGES-ONLINE | `reges-ce-contine`, `reges-termene`, `reges-suspendari` |
 | Control și date | `control-itm`, `date-personale`, `pastrare-documente` |
-| Lucrul în Timeclocking | `inchidere-luna`, `reguli-de-calcul`, `rapoarte-hr` |
+| Lucrul în Timeclocking | `fereastra-pontaj`, `inchidere-luna`, `reguli-de-calcul`, `rapoarte-hr` |
 
 Exemplu: `index.html#ore-suplimentare`. Merg și codurile fișelor: `#EV-119`, `#OT-90`, `#PT-105`, `#SL-142`, `#CM-EP`.
 
@@ -80,9 +81,10 @@ Exemplu: `index.html#ore-suplimentare`. Merg și codurile fișelor: `#EV-119`, `
 1. Aprobă fișele sau decide dacă publici manualul cu fișe „În verificare”.
 2. Verifică ce clienți au versiunea nouă. Cei care nu o au folosesc numai textul fără etichetă.
 3. Șterge „Draft în revizuire” din antet și linia `noindex`, dacă manualul trebuie găsit de motoarele de căutare.
-4. Actualizează lista sărbătorilor legale pentru anul nou.
-5. Caută „pauza de masa”, „art 119”, „noapte”, „cod 06”, „reges suspendare” și „export ciel”.
-6. Verifică pe telefon și pe calculator.
+4. Dacă se schimbă culorile din pontaj, actualizează și mostrele `.celula` din `index.html`.
+5. Actualizează lista sărbătorilor legale pentru anul nou.
+6. Caută „pauza de masa”, „art 119”, „noapte”, „cod 06”, „reges suspendare” și „export ciel”.
+7. Verifică pe telefon și pe calculator.
 
 ## Actualizarea pe GitHub Pages, după verificare
 

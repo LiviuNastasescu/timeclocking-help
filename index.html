@@ -131,6 +131,24 @@ article li::marker{color:var(--blue)}
  font-weight:650
 }
 [data-stare=aprobat] b,.eticheta[data-stare=aprobat]{background:var(--ok);color:var(--ok-ink)}
+.celula{
+ display:inline-block;
+ min-width:2rem;
+ padding:.05rem .35rem;
+ border:1px solid #6b8286;
+ background:white;
+ color:#212529;
+ text-align:center;
+ line-height:1.4
+}
+.celula[data-celula=lipsa]{background:#b71c1c;color:white;font-weight:700}
+.celula[data-celula=absent]{background:#f6c6cc;color:#8b1220;font-weight:700}
+.celula[data-celula=sub]{background:#ffd2a6;color:#7a3300;font-weight:700}
+.celula[data-celula=cerere]{background:#fff3c4}
+.celula[data-celula=peste]{color:#1552a0;font-weight:700}
+.celula[data-celula=weekend]{background:#eef0f3;color:#60646a}
+.celula[data-celula=sarbatoare]{background:#d6e6f7;color:#60646a}
+.celula[data-celula=neangajat]{background:#cdd1d6}
 .lead{font-size:1.1rem;margin-top:1rem}
 .example{
  background:var(--pale);
@@ -271,6 +289,7 @@ html:not(.js) :is(.cauta,.back){display:none}
    </ul>
    <h2>Lucrul în Timeclocking</h2>
    <ul>
+    <li><a href="#fereastra-pontaj">Pontajul pe ecran și în Excel</a></li>
     <li><a href="#inchidere-luna">Închiderea lunii</a></li>
     <li><a href="#reguli-de-calcul">Regulile firmei</a></li>
     <li><a href="#rapoarte-hr">Rapoartele HR</a></li>
@@ -314,7 +333,7 @@ html:not(.js) :is(.cauta,.back){display:none}
   <section class="example"><h2>Exemplu</h2><p>Lucrezi de la 08:15 la 16:45, cu 30 de minute de pauză exclusă din program. Păstrezi ambele ore reale. Rezultă 8 ore lucrate.</p><p>Un simplu „8” trecut în tabel nu este suficient.</p></section>
   <h2>Ce cere legea</h2><ul><li>Angajatorul ține la locul de muncă evidența orelor lucrate zilnic de fiecare salariat, <strong>cu ora de început și ora de sfârșit</strong>.</li><li>Evidența se prezintă inspectorului de muncă ori de câte ori o cere.</li><li>Pentru salariații mobili și cei care lucrează la domiciliu, modul de evidență se stabilește prin acord scris. Obligația rămâne.</li><li>Legea nu impune o anumită formă: poate fi pe hârtie sau electronică.</li><li>Amenda este de 1.500–3.000 lei (art. 260 alin. (1) lit. m)).</li></ul>
   <h2>Ce decide firma</h2><p>Cine validează o corecție, regula de rotunjire și toleranța la întârziere. Rotunjirea nu trebuie să ascundă timpul efectiv lucrat.</p>
-  <h2>În Timeclocking</h2><p>Raportul <b>Evidenta zilnica a orelor</b> arată începutul, sfârșitul și orele fiecărei zile. Începutul și sfârșitul sunt rotunjite după regula firmei.</p>
+  <h2>În Timeclocking</h2><p>Raportul <b>Evidenta zilnica a orelor</b> arată începutul, sfârșitul și orele fiecărei zile. Începutul și sfârșitul sunt rotunjite după regula firmei. Pentru tabelul lunii, vezi <a href="#fereastra-pontaj">cum citești pontajul</a>.</p>
   <h3 class="tip" data-tip="nou">În versiunea nouă</h3><ul><li>Același raport arată și orele exacte de la terminal: <b>Citire intrare</b> și <b>Citire iesire</b>. Ele lipsesc la zilele introduse manual.</li><li>La o corecție, scrie de ce în câmpul <b>Motivul corectiei</b>. Raportul <b>Jurnalul corectiilor</b> arată valoarea veche și cea nouă, cine a schimbat-o, când și motivul.</li><li>Jurnalul începe de la actualizare. Corecțiile mai vechi nu apar în el.</li></ul>
   <h3 class="tip" data-tip="oprit">Oprit implicit</h3><ul><li><strong>Motivul obligatoriu.</strong> Firma îl poate cere din <a href="#reguli-de-calcul">Reguli de calcul</a>. Fără această opțiune, corecția se salvează și fără motiv, dar rămâne în jurnal.</li></ul>
   <h2>Ce trebuie confirmat</h2><p>Dacă ora rotunjită este suficientă la control, atunci când ora exactă se poate arăta separat. Recomandarea este să le poți prezenta pe ambele.</p>
@@ -692,7 +711,7 @@ html:not(.js) :is(.cauta,.back){display:none}
   <h2>Ce cere legea</h2><ul><li>Contractul <strong>poate</strong> fi suspendat pentru absențe nemotivate, în condițiile din contractul colectiv, individual sau regulament.</li><li>Absențele nemotivate se scad din vechimea în muncă.</li><li><strong>Amenzile disciplinare sunt interzise.</strong></li><li>Sancțiunile cer cercetare disciplinară prealabilă, cu excepția avertismentului scris.</li></ul>
   <h2>Ce decide firma</h2><p>Cine contactează angajatul, după cât timp absența devine nemotivată și când se suspendă contractul.</p>
   <h2>În Timeclocking</h2><p><b>Verificare inainte de inchidere</b> arată zilele lucrătoare fără prezență și fără cerere. Rezolvă-le înainte de export.</p>
-  <h3 class="tip" data-tip="nou">În versiunea nouă</h3><ul><li>La export, aplicația arată câte zile au rămas nerezolvate și întreabă dacă vrei să continui.</li></ul>
+  <h3 class="tip" data-tip="nou">În versiunea nouă</h3><ul><li>La export, aplicația arată câte zile au rămas nerezolvate și întreabă dacă vrei să continui.</li><li>În pontaj, aceste zile sunt roz: <b>X</b> fără prezență și fără cerere, <b>N</b> nemotivat. Vezi <a href="#fereastra-pontaj">culorile pontajului</a>.</li></ul>
   <h3 class="tip" data-tip="oprit">Oprit implicit</h3><ul><li><strong>Orele nemotivate în Ciel.</strong> Coloana „Ore ABS” se completează numai cu modelul nou. În modelul vechi este mereu 0, deci anunță separat salarizarea. Vezi <a href="#reguli-de-calcul">Reguli de calcul</a>.</li></ul>
   <h2>Ce trebuie confirmat</h2><p>Neplata orelor nelucrate este diferită de o amendă, dar încadrarea fiecărui caz se verifică cu HR. Pentru registru, vezi <a href="#reges-suspendari">suspendarea în REGES</a>.</p>
   <footer>
@@ -895,6 +914,30 @@ html:not(.js) :is(.cauta,.back){display:none}
    <ul class="surse">
     <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/263884">Legea 36/2023, modificarea Legii contabilității, Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
     <li><a href="https://www.rubinian.com/legea-82-1991-legea-contabilitatii">Legea 82/1991, text consolidat</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="fereastra-pontaj" data-cuvinte="culori legendă prescurtări coduri majuscule CO CM CFS semne celulă roșu roz portocaliu galben schimb luna anul generare căutare pagină excel export pontajul lunii tabel grilă">
+  <h1 tabindex="-1">Cum citesc pontajul lunii?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Alege luna și anul, apoi caută celulele cu text îngroșat. Acolo sunt zilele care se abat de la program.</p>
+  <section class="example"><h2>Exemplu</h2><p>Alegi noiembrie 2026. La un angajat, ziua de 12 arată <span class="celula" data-celula="lipsa">?</span>. Lipsește o intrare sau o ieșire. Apeși pe celulă, completezi ora corectă, iar semnul dispare.</p></section>
+  <h2>Ce cere legea</h2><p>Legea nu cere culori sau prescurtări. Ea cere evidența orelor de început și de sfârșit. Vezi <a href="#pontaj-zilnic">pontajul zilnic</a>.</p>
+  <h2>Ce decide firma</h2><p>Cine urmărește excepțiile și cât de des. Prescurtările se stabilesc în Nomenclatoare &gt; <b>Tipuri Cereri</b>.</p>
+  <h2>În Timeclocking</h2><ul><li>Deschide Personal &gt; <b>Pontaj</b>. Alege luna și anul, apoi apasă <b>Generare</b>.</li><li>Apasă pe o zi ca să vezi pontările și cererile ei.</li><li><b>Exporta</b> creează fișierul Excel cu pontajul lunii, inclusiv orele de intrare și de ieșire.</li></ul>
+  <h3 class="tip" data-tip="nou">În versiunea nouă</h3>
+  <ul><li><strong>Luna se încarcă singură</strong> când schimbi luna sau anul. Dacă treci repede prin mai multe luni, apare numai ultima. <b>Generare</b> sau tasta F5 reîncarcă aceeași lună.</li><li><strong>Căutarea rămâne activă</strong> când schimbi luna. Ca să vezi toți angajații, golește câmpurile și apasă <b>Cauta</b>.</li><li><strong>Prescurtările sunt cu majuscule</strong> pe ecran și în Excelul pontajului: CO, CM, CFS. Fișierele deja salvate rămân cum erau.</li><li>Fișierul Excel se află la <b>Exporta</b> &gt; <b>Pontajul lunii (Excel)</b>.</li><li>Legenda de sub tabel explică semnele și prescurtările firmei tale.</li><li>Butonul <b>Ajutor</b> și tasta F1 deschid manualul la subiectul ferestrei.</li></ul>
+  <h3 class="tip" data-tip="nou">Culorile din versiunea nouă</h3>
+  <div class="tabel"><table><thead><tr><th scope="col">În celulă</th><th scope="col">Ce înseamnă</th><th scope="col">Ce faci</th></tr></thead><tbody><tr><td><span class="celula" data-celula="lipsa">?</span></td><td>Lipsește o intrare sau o ieșire</td><td>Deschide ziua și completează ora</td></tr><tr><td><span class="celula" data-celula="absent">X</span> <span class="celula" data-celula="absent">N</span></td><td>X: zi lucrătoare fără prezență și fără cerere. N: absență nemotivată</td><td>Află motivul. Vezi <a href="#absente-nemotivate">absențele nemotivate</a></td></tr><tr><td><span class="celula" data-celula="sub">6</span></td><td>Mai puține ore decât norma</td><td>Verifică dacă lipsește o cerere sau o pontare</td></tr><tr><td><span class="celula" data-celula="cerere">CO</span> <span class="celula" data-celula="cerere">CM</span></td><td>O cerere: concediu, delegație sau altă zi justificată</td><td>Nimic, dacă cererea este corectă</td></tr><tr><td><span class="celula" data-celula="peste">10</span></td><td>Ore peste normă sau lucrate într-o zi liberă</td><td>Vezi <a href="#ore-suplimentare">orele suplimentare</a></td></tr><tr><td><span class="celula" data-celula="weekend">X</span> <span class="celula" data-celula="sarbatoare">X</span></td><td>Weekend, respectiv sărbătoare legală, fără muncă</td><td>Nimic</td></tr><tr><td><span class="celula" data-celula="neangajat">&nbsp;</span></td><td>Angajatul nu lucra atunci la firma aleasă</td><td>Nimic</td></tr></tbody></table></div>
+  <p>Zilele lucrate normal rămân pe fond alb. Zilele care nu au trecut încă arată X, fără culoare. În versiunile mai vechi culorile sunt altele.</p>
+  <h2>Ce trebuie confirmat</h2><p>Dacă un alt program prelucrează Excelul pontajului. După actualizare, el trebuie să caute „CO” și „CM”, nu „co” și „cm”. Exporturile pentru salarizare, Ciel și fișierul text, nu s-au schimbat din acest motiv.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Ghid de utilizare. Pentru evidența orelor: Codul muncii, art. 119</dd><dt>Se aplică din</dt><dd>Ghid de utilizare, fără dată legală de aplicare.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=36">Codul muncii, ediția din martie 2023, PDF p. 36</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
    </ul>
   </footer>
  </article>
