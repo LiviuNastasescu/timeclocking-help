@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- Draft: se șterge linia următoare numai la publicarea aprobată. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Manual de pontaj Timeclocking GTMC: reguli, exemple și surse oficiale.">
+<title>Timeclocking GTMC · Manual de pontaj</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{
+ --ink:#172e36;
+ --muted:#49606a;
+ --blue:#065b60;
+ --pale:#e2f2ef;
+ --line:#c8d7d9;
+ --paper:#f6f9fa;
+ --wait:#fce9bd;
+ --wait-ink:#5c3d00;
+ --ok:#cfeadb;
+ --ok-ink:#0d4a2c
+}
+html{scrollbar-color:#8ba3a7 var(--paper)}
+body{
+ margin:0;
+ color:var(--ink);
+ background:white;
+ font:1rem/1.6 system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;
+ overflow-wrap:break-word
+}
+header{background:var(--ink);color:white}
+header div,.page{max-width:70rem;margin:auto}
+header div{
+ padding:1rem;
+ display:flex;
+ align-items:baseline;
+ gap:.1rem 1.2rem;
+ flex-wrap:wrap
+}
+header b{font-size:1.16rem}
+header small{margin-left:auto;color:#fce1a7;font-weight:600}
+.sari{position:absolute;left:-99rem;padding:.6rem 1rem;background:white;z-index:1}
+.sari:focus{left:.5rem;top:.5rem}
+aside{
+ background:var(--paper);
+ padding:1rem;
+ border-bottom:1px solid var(--line)
+}
+input,button{
+ width:100%;
+ padding:.55rem .75rem;
+ min-height:44px;
+ background:white;
+ border:1px solid #6b8286;
+ border-radius:.4rem;
+ font:inherit;
+ color:inherit
+}
+input{caret-color:var(--blue);margin-top:.35rem}
+input::placeholder{color:var(--muted);opacity:1}
+button{cursor:pointer;font-weight:600;margin-top:.6rem}
+label,h2,strong,dt,th{font-weight:650}
+a{color:var(--blue);text-underline-offset:.2em}
+a,button{touch-action:manipulation}
+a:hover,button:hover{background:var(--pale)}
+button:active,nav a:active{background:#c9e6e1}
+:focus-visible{outline:3px solid #a8420c;outline-offset:3px}
+h1:focus,main:focus{outline:none}
+::selection{background:#b4e6df;color:var(--ink)}
+nav ul{list-style:none;margin:0;padding:0}
+nav h2{margin:1.1rem .6rem .2rem;font-size:.92rem;color:var(--muted)}
+nav a,.back{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ min-height:44px;
+ padding:.35rem .6rem;
+ border-radius:.35rem
+}
+nav a{text-decoration:none;color:var(--ink)}
+nav a span{font-size:.92rem;color:var(--muted);line-height:1.4}
+nav a[aria-current]{background:var(--blue);color:white;font-weight:600}
+nav a[aria-current] span{color:#d8efec;font-weight:400}
+main{
+ width:100%;
+ max-width:72ch;
+ margin:0 auto;
+ padding:1.5rem 1rem 3rem
+}
+article{scroll-margin-top:1rem}
+article+article{margin-top:4rem}
+.js article:not(.activ){display:none}
+.js article{margin-top:0}
+h1,h2,p{margin:0}
+h1{
+ font-size:1.65rem;
+ line-height:1.2;
+ letter-spacing:-.025em;
+ text-wrap:balance
+}
+h2{font-size:1.08rem;margin:1.5rem 0 .25rem}
+p+p,p+ul,ul+p,.tabel+p,p+.tabel,ol+p{margin-top:.6rem}
+article ul,article ol{margin:.25rem 0 0;padding-left:1.25rem}
+article li{margin-top:.3rem}
+article li::marker{color:var(--blue)}
+.stare{margin-top:.75rem;font-size:.92rem;color:var(--muted)}
+.stare b,.eticheta{
+ display:inline-block;
+ margin-right:.35rem;
+ padding:.05rem .55rem;
+ border-radius:.35rem;
+ background:var(--wait);
+ color:var(--wait-ink);
+ font-size:.92rem;
+ font-weight:650;
+ white-space:nowrap
+}
+[data-stare=aprobat] b,.eticheta[data-stare=aprobat]{background:var(--ok);color:var(--ok-ink)}
+.lead{font-size:1.1rem;margin-top:1rem}
+.example{
+ background:var(--pale);
+ padding:1rem 1.2rem;
+ margin-top:1.3rem;
+ border-radius:.5rem
+}
+.example h2{color:var(--blue);margin-top:0}
+.tabel{overflow-x:auto;margin-top:.5rem}
+table{width:100%;border-collapse:collapse;line-height:1.45}
+th,td{padding:.5rem .75rem .5rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.example th,.example td{border-color:#a9cfc9}
+tbody tr:last-child td{border-bottom:0}
+footer{border-top:1px solid var(--line);margin-top:2rem;font-size:.92rem;color:var(--muted)}
+dl{margin:.4rem 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.35rem 1rem}
+dd{margin:0}
+article .surse{list-style:none;padding:0;margin-top:1rem}
+.surse a{display:inline-block;padding:.3rem 0}
+.surse span{display:block;line-height:1.4}
+.surse li{margin-top:.45rem}
+#count{margin:.65rem 0 .35rem;font-size:.92rem;color:var(--muted)}
+#lipsa{margin-bottom:1rem;padding:.75rem 1rem;border-radius:.4rem;background:var(--wait);color:var(--wait-ink)}
+.back{margin-top:1.6rem;width:fit-content}
+html:not(.js) :is(.cauta,.back){display:none}
+[hidden]{display:none!important}
+@media(max-width:30rem){
+ dl{grid-template-columns:1fr;gap:0}
+ dd{margin-bottom:.6rem}
+}
+@media(min-width:54rem){
+ .page{
+  display:grid;
+  grid-template-columns:18rem minmax(0,1fr);
+  gap:2rem;
+  padding-right:1rem
+ }
+ aside{
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:0 1rem 1.5rem;
+  border-bottom:0;
+  scrollbar-width:thin
+ }
+ .cauta{position:sticky;top:0;z-index:1;padding-top:1.5rem;background:var(--paper)}
+ nav a{min-height:36px}
+ main{padding-block:2.4rem}
+ h1{font-size:2.05rem}
+ button,.back{display:none}
+}
+@media print{
+ aside,.back,.sari,header small{display:none}
+ header{background:none;color:inherit}
+ .page{display:block}
+ main{padding:0;max-width:none}
+ .surse a::after{content:" · " attr(href);overflow-wrap:anywhere;font-size:.8em}
+ .example{border:1px solid var(--line)}
+ h2{break-after:avoid}
+}
+</style>
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<a class="sari" href="#reader">Sari la conținut</a>
+<header>
+ <div>
+  <b>Timeclocking GTMC</b>
+  <span>Manual de pontaj</span>
+  <small>Draft în revizuire</small>
+ </div>
+</header>
+
+<div class="page">
+ <aside>
+  <div class="cauta">
+   <label for="q">Caută în manual</label>
+   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Pauză, art. 119, ture…" aria-describedby="count">
+   <button id="menu" type="button" aria-controls="cuprins" aria-expanded="false">Arată subiectele</button>
+   <p id="count" role="status"></p>
+  </div>
+  <nav id="cuprins" aria-label="Subiecte">
+   <ul id="hits" hidden></ul>
+   <div id="lista">
+   <ul>
+    <li><a href="#despre-manual">Cum folosești manualul</a></li>
+   </ul>
+   <h2>Timpul de muncă</h2>
+   <ul>
+    <li><a href="#pontaj-zilnic">Pontajul zilnic</a></li>
+    <li><a href="#pauza-de-masa">Pauza de masă</a></li>
+    <li><a href="#norma-intreaga">Norma întreagă</a></li>
+    <li><a href="#durata-maxima">Maximum 48 de ore</a></li>
+    <li><a href="#timp-partial">Timpul parțial</a></li>
+    <li><a href="#telemunca">Telemunca</a></li>
+    <li><a href="#tineri-sub-18">Salariații sub 18 ani</a></li>
+   </ul>
+   <h2>Ore suplimentare, noapte, sărbători</h2>
+   <ul>
+    <li><a href="#ore-suplimentare">Orele suplimentare</a></li>
+    <li><a href="#munca-de-noapte">Munca de noapte</a></li>
+    <li><a href="#sarbatori-legale">Sărbătorile legale</a></li>
+   </ul>
+   <h2>Repaus</h2>
+   <ul>
+    <li><a href="#repaus-zilnic">Repausul între ture</a></li>
+    <li><a href="#repaus-saptamanal">Repausul săptămânal</a></li>
+   </ul>
+   <h2>Concedii și absențe</h2>
+   <ul>
+    <li><a href="#concediu-odihna">Concediul de odihnă</a></li>
+    <li><a href="#concediu-ingrijitor">Concediul de îngrijitor</a></li>
+    <li><a href="#urgenta-familiala">Urgențele familiale</a></li>
+    <li><a href="#concediu-paternal">Concediul paternal</a></li>
+    <li><a href="#maternitate-program">Sarcină și alăptare</a></li>
+    <li><a href="#alte-zile-libere">Alte zile libere</a></li>
+    <li><a href="#absente-nemotivate">Absențele nemotivate</a></li>
+   </ul>
+   <h2>Concediul medical</h2>
+   <ul>
+    <li><a href="#concediu-medical">Certificatul medical</a></li>
+    <li><a href="#medical-zi-neplatita">Ziua medicală neplătită</a></li>
+    <li><a href="#medical-coduri">Codurile medicale</a></li>
+   </ul>
+   <h2>REGES-ONLINE</h2>
+   <ul>
+    <li><a href="#reges-ce-contine">Ce conține registrul</a></li>
+    <li><a href="#reges-termene">Termenele de transmitere</a></li>
+    <li><a href="#reges-suspendari">Suspendările</a></li>
+   </ul>
+   <h2>Control și date</h2>
+   <ul>
+    <li><a href="#control-itm">Controlul ITM</a></li>
+    <li><a href="#date-personale">Datele personale</a></li>
+    <li><a href="#pastrare-documente">Păstrarea documentelor</a></li>
+   </ul>
+   <h2>Lucrul în Timeclocking</h2>
+   <ul>
+    <li><a href="#inchidere-luna">Închiderea lunii</a></li>
+    <li><a href="#rapoarte-hr">Rapoartele HR</a></li>
+   </ul>
+   </div>
+  </nav>
+ </aside>
+
+ <main id="reader" tabindex="-1">
+ <p id="lipsa" role="status" hidden>Subiectul cerut nu există. Caută-l în manual sau alege din listă.</p>
+
+ <article id="despre-manual" data-ghid data-cuvinte="ajutor start început stare aprobat verificare surse">
+  <h1 tabindex="-1">Cum folosești manualul?</h1>
+  <p class="lead">Caută întrebarea, citește exemplul, apoi verifică starea fișei înainte să aplici regula.</p>
+  <section class="example"><h2>Exemplu</h2><p>Cauți „90 zile”. Deschizi <a href="#ore-suplimentare">Orele suplimentare</a>. Vezi termenul, articolul din lege și ce mai trebuie confirmat cu HR.</p></section>
+  <h2>Ce înseamnă starea</h2>
+  <dl class="stari">
+   <dt><span class="eticheta" data-stare="in_verificare">În verificare</span></dt><dd>Textul legii a fost citit, dar un specialist nu a aprobat fișa. Confirmă cu HR sau cu un avocat înainte de aplicare.</dd>
+   <dt><span class="eticheta" data-stare="aprobat">Aprobat</span></dt><dd>Un specialist a aprobat fișa. Numele și data apar sub titlu.</dd>
+   <dt><span class="eticheta" data-stare="depasit">Verificare depășită</span></dt><dd>Au trecut peste 12 luni de la aprobare. Regula trebuie verificată din nou.</dd>
+  </dl>
+  <h2>Cum citești o fișă</h2>
+  <ul><li><strong>Ce cere legea:</strong> obligații care nu se pot micșora prin regulament.</li><li><strong>Ce decide firma:</strong> reguli din contractul colectiv, regulament sau contract. Pot diferi de la o firmă la alta.</li><li><strong>În Timeclocking:</strong> unde găsești informația și ce verifici manual.</li><li><strong>Ce trebuie confirmat:</strong> puncte neclare. Nu le trata ca reguli.</li></ul>
+  <h2>Cât de sigure sunt sursele</h2>
+  <p>Portalul Legislativ are forma la zi, dar a blocat citirea automată. Regulile au fost comparate cu o copie neoficială și, unde există, cu documente oficiale. Lângă fiecare link scrie ce s-a citit. <strong>Forma la zi trebuie verificată pe portal.</strong></p>
+  <p>Manualul explică reguli generale. Nu este consultanță juridică sau fiscală.</p>
+  <section id="stadiu" hidden><h2>Stadiul fișelor</h2><p id="rezumat"></p><div class="tabel"><table><thead><tr><th scope="col">Subiect</th><th scope="col">Stare</th></tr></thead><tbody></tbody></table></div></section>
+ </article>
+ <article id="pontaj-zilnic" data-fisa="EV-119" data-cuvinte="intrare ieșire eroare pontare uitată corecții prezență condică corecție modificare rotunjire evidență ITM">
+  <h1 tabindex="-1">Ce ore trec în pontaj?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Înregistrează ora reală de început și de sfârșit, în fiecare zi. Dacă ai uitat o pontare, semnalează lipsa și cere corectarea.</p>
+  <section class="example"><h2>Exemplu</h2><p>Lucrezi de la 08:15 la 16:45, cu 30 de minute de pauză exclusă din program. Păstrezi ambele ore reale. Rezultă 8 ore lucrate.</p><p>Un simplu „8” trecut în tabel nu este suficient.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Angajatorul ține la locul de muncă evidența orelor lucrate zilnic de fiecare salariat, <strong>cu ora de început și ora de sfârșit</strong>.</li><li>Evidența se prezintă inspectorului de muncă ori de câte ori o cere.</li><li>Pentru salariații mobili și cei care lucrează la domiciliu, modul de evidență se stabilește prin acord scris. Obligația rămâne.</li><li>Legea nu impune o anumită formă: poate fi pe hârtie sau electronică.</li><li>Amenda este de 1.500–3.000 lei (art. 260 alin. (1) lit. m)).</li></ul>
+  <h2>Ce decide firma</h2><p>Cine validează o corecție, regula de rotunjire și toleranța la întârziere. Rotunjirea nu trebuie să ascundă timpul efectiv lucrat.</p>
+  <h2>În Timeclocking</h2><p>Raportul <b>Evidenta zilnica a orelor</b> arată începutul, sfârșitul și orele fiecărei zile. Orele afișate sunt cele calculate după regula de rotunjire a firmei. Pentru ora exactă a pontării, întreabă responsabilul de pontaj.</p>
+  <h2>Ce trebuie confirmat</h2><p>Dacă ora rotunjită este suficientă la control, atunci când ora exactă se poate arăta separat. Recomandarea este să le poți prezenta pe ambele.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 119 alin. (1) și (2)</dd><dt>Se aplică din</dt><dd>13.04.2018 pentru alin. (1), Legea 88/2018. 06.10.2022 pentru alin. (2), Legea 275/2022.</dd><dt>Fișa</dt><dd>EV-119</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=36">Codul muncii, ediția din martie 2023, PDF p. 36</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/ajutor/intrebari-frecvente/">REGES: întrebări frecvente</a> <span>Oficial, citit</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/606948/47538922/Clarificari+privind+obligatia+angajatorului+de+a+tine+evidenta+.pdf/595c318a-9ece-4163-baaf-d7bf83169cec">Inspecția Muncii: clarificări despre evidența orelor</a> <span>Oficial, citit; comentează o formă anterioară a art. 119</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="pauza-de-masa" data-cuvinte="prânz pauze deducere masă">
+  <h1 tabindex="-1">Scad pauza din total?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">De regulă, da. Verifică întâi dacă firma include pauza în program și dacă a fost deja scăzută.</p>
+  <section class="example"><h2>Exemplu</h2><p>Între 09:00 și 17:30 sunt 8 ore și 30 de minute. Cu o pauză exclusă de 30 de minute, totalul este de 8 ore.</p></section>
+  <h2>Ce cere legea</h2><ul><li>La peste 6 ore de muncă pe zi, salariații au dreptul la pauză de masă și la alte pauze.</li><li>Pauzele <strong>nu intră</strong> în durata zilnică normală, dacă regulamentul intern sau contractul colectiv nu prevede altfel.</li><li>Sub 18 ani, la peste 4 ore și 30 de minute de muncă, pauza este de cel puțin 30 de minute.</li></ul>
+  <h2>Ce decide firma</h2><p>Durata pauzei pentru adulți, ora ei și dacă este plătită. Cele 30 de minute din exemplu nu sunt o durată impusă de lege pentru adulți.</p>
+  <h2>În Timeclocking</h2><p>Pauzele se scad după intervalele din setările firmei. Dacă o zi arată cu 30 de minute mai puțin decât te aștepți, verifică întâi pauza.</p>
+  <h2>Ce trebuie confirmat</h2><p>Nimic cunoscut la data citirii.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 134</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=39">Codul muncii, ediția din martie 2023, PDF p. 39</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="norma-intreaga" data-cuvinte="program inegal repartizare normă întreagă 40 ore 8 ore full time">
+  <h1 tabindex="-1">Cum verific norma săptămânală?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Compară programul din contract cu orele lucrate în fiecare zi, apoi totalul săptămânii.</p>
+  <section class="example"><h2>Exemplu</h2><p>Un program de 9, 9, 8, 8 și 6 ore însumează 40 de ore. Este corect numai dacă repartizarea inegală este scrisă în contract.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Norma întreagă este de 8 ore pe zi și 40 de ore pe săptămână.</li><li>Repartizarea este de regulă uniformă: 5 zile cu câte 8 ore și două zile de repaus.</li><li>Programul inegal funcționează numai dacă este prevăzut <strong>expres în contractul individual</strong>.</li><li>Programul și repartizarea lui pe zile se aduc la cunoștința salariaților și se afișează.</li></ul>
+  <h2>Ce decide firma</h2><p>Orele de început și de sfârșit, programul inegal și turele, prin contract și regulament intern.</p>
+  <h2>În Timeclocking</h2><p>Norma se ia din fișa angajatului, pe perioade. Dacă orele suplimentare sau lipsurile par greșite la toată luna, verifică întâi norma din fișă.</p>
+  <h2>Ce trebuie confirmat</h2><p>Dacă orele peste 8 pe zi sunt suplimentare atunci când totalul săptămânii nu trece de 40. Art. 120 se referă la durata săptămânală.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 112, 113, 116 și 117</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=35">Codul muncii, ediția din martie 2023, PDF p. 35</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/informatii-utile/codul-muncii/">REGES: sinteza Codului muncii</a> <span>Oficial, rezumat, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="durata-maxima" data-cuvinte="48 ore maxim medie săptămână patru luni limită 24/48">
+  <h1 tabindex="-1">Câte ore pot lucra într-o săptămână?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Cel mult 48 de ore, cu tot cu orele suplimentare. Se poate depăși într-o săptămână numai dacă media rămâne în limită.</p>
+  <section class="example"><h2>Exemplu</h2><p>Patru săptămâni de 52, 44, 50 și 46 de ore înseamnă 192 de ore. Media este de 48 de ore, deci la limită.</p><p>Exemplul este simplificat. Media legală se calculează pe perioada de referință.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Durata maximă este de <strong>48 de ore pe săptămână</strong>, inclusiv orele suplimentare.</li><li>Depășirea este permisă dacă media pe <strong>4 luni calendaristice</strong> nu trece de 48 de ore.</li><li>Perioada de referință poate ajunge la 6 sau 12 luni numai prin contract colectiv, în condițiile art. 114.</li><li>Concediul de odihnă și suspendările contractului nu intră în calculul mediei.</li></ul>
+  <h2>Ce decide firma</h2><p>Un prag intern de avertizare mai mic. Perioada de referință mai lungă nu este o decizie a firmei singure: cere contract colectiv.</p>
+  <h2>În Timeclocking</h2><p>Raportul <b>Timp de munca si repaus</b> calculează media săptămânală pe 4 luni, fără zilele de concediu. Dacă un angajat a avut și alte suspendări, verifică rezultatul manual.</p>
+  <h2>Ce trebuie confirmat</h2><p>Tura 24/48 nu este descrisă în Codul muncii. Cere avizul unui avocat înainte să o folosești.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 114</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=35">Codul muncii, ediția din martie 2023, PDF p. 35</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/informatii-utile/codul-muncii/">REGES: sinteza Codului muncii</a> <span>Oficial, rezumat, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="timp-partial" data-fisa="PT-105" data-cuvinte="part time jumătate normă fracțiune contract parțial 4 ore">
+  <h1 tabindex="-1">Ce fac dacă lucrez peste programul redus?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Anunță imediat și păstrează ora reală. La part-time, orele suplimentare sunt interzise, cu puține excepții.</p>
+  <section class="example"><h2>Exemplu</h2><p>Programul este 08:00–12:00. Pleci la 14:00. Prezența este de 6 ore, iar depășirea de <strong>2 ore</strong>.</p><p>Nu este o situație obișnuită de compensat cu timp liber. Este o abatere care trebuie explicată.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Contractul part-time prevede durata, repartizarea programului și <strong>interdicția orelor suplimentare</strong>.</li><li>Excepții: forța majoră și lucrările urgente pentru prevenirea unor accidente sau înlăturarea urmărilor lor.</li><li>Dacă aceste elemente lipsesc, contractul se consideră cu normă întreagă.</li><li>Munca peste programul din contract este tratată ca <strong>muncă nedeclarată</strong>.</li><li>Amenda este de 10.000–15.000 lei de persoană, cel mult 200.000 lei în total.</li></ul>
+  <h2>Ce decide firma</h2><p>Repartizarea programului, prin contract, și cine este anunțat la depășire. Interdicția nu se poate înlătura prin regulament sau prin acordul salariatului.</p>
+  <h2>În Timeclocking</h2><ul><li><b>Verificare inainte de inchidere</b> semnalează „Ore suplimentare la norma partiala”.</li><li>Depășirile mai mici decât pasul setat pentru ore suplimentare pot să nu apară. Compară prezența cu norma în <b>Evidenta zilnica a orelor</b>.</li><li><strong>Nu șterge orele</strong> ca să dispară semnalarea.</li></ul>
+  <h2>Ce trebuie confirmat</h2><p>Legea nu dă o toleranță în minute. Plata orelor deja lucrate peste program se stabilește cu avocatul și salarizarea.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 105, art. 15^1 lit. d), art. 260 alin. (1) lit. e^3)</dd><dt>Se aplică din</dt><dd>05.10.2021 pentru art. 15^1 lit. d) și 20.10.2021 pentru amendă, OUG 117/2021.</dd><dt>Fișa</dt><dd>PT-105</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=34">Codul muncii, ediția din martie 2023, PDF p. 34</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="telemunca" data-cuvinte="remote acasă telemuncă hibrid domiciliu părinți copii">
+  <h1 tabindex="-1">Cum țin evidența la distanță?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Folosește metoda scrisă în contract sau în actul adițional. Orele se înregistrează și în zilele lucrate de acasă.</p>
+  <section class="example"><h2>Exemplu</h2><p>Contractul prevede un jurnal zilnic. Marți lucrezi de acasă, 09:00–17:30, cu 30 de minute de pauză. Treci intervalul în jurnal în aceeași zi: 8 ore.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Contractul de telemuncă precizează <strong>cum se evidențiază orele lucrate</strong>.</li><li>Orele suplimentare cer acordul scris al telesalariatului cu normă întreagă.</li><li>Părinții cu copii de până la 11 ani pot cere 4 zile pe lună de telemuncă sau muncă la domiciliu, dacă munca permite.</li><li>Pentru un copil cu dizabilități de până la 18 ani sunt 8 zile pe lună, din 12.10.2025.</li></ul>
+  <h2>Ce decide firma</h2><p>Metoda de pontaj, zilele la distanță și canalul de raportare. Localizarea prin GPS cere separat o analiză de protecție a datelor.</p>
+  <h2>În Timeclocking</h2><p>Înregistrează zilele după procedura firmei. Dacă nu știi ce cod să folosești, întreabă HR înainte de închiderea lunii.</p>
+  <h2>Ce trebuie confirmat</h2><p>Condițiile și excepțiile pentru zilele acordate părinților trebuie confirmate de HR. Nu am confirmat un termen legal de răspuns la această cerere.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Legea 81/2018, art. 4 și 5. Codul muncii, art. 118^1</dd><dt>Se aplică din</dt><dd>05.04.2018 pentru Legea 81/2018. 12.10.2025 pentru zilele suplimentare din art. 118^1, Legea 149/2025.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/199418">Legea 81/2018 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/66402/201782/GHID%2BPRIVIND%2BMUNCA%2BLA%2BDOMICILIU%2B_I%2BTELEMUNCA_Legislatie_OperareRevisal_Final3.pdf/9e271cd3-1fd7-43bd-ab37-03648dee1740#page=4">Inspecția Muncii: ghid pentru telemuncă</a> <span>Oficial, citit; partea despre Revisal este depășită</span></li>
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="tineri-sub-18" data-cuvinte="minor tineri elev 16 17 ani ucenic">
+  <h1 tabindex="-1">Ce program are un salariat sub 18 ani?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Cel mult 6 ore pe zi și 30 pe săptămână, fără ore suplimentare și fără muncă de noapte.</p>
+  <section class="example"><h2>Exemplu</h2><p>Un salariat de 17 ani lucrează 08:00–15:00, cu 30 de minute de pauză. Rezultă 6 ore și 30 de minute, deci cu 30 de minute peste limita zilnică.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Durata muncii este de <strong>6 ore pe zi și 30 de ore pe săptămână</strong>.</li><li>Munca suplimentară și munca de noapte sunt interzise.</li><li>Pauza de masă este de cel puțin 30 de minute, la peste 4 ore și 30 de minute de muncă.</li><li>Au cel puțin 3 zile lucrătoare de concediu în plus.</li></ul>
+  <h2>Ce decide firma</h2><p>Programul concret, în aceste limite. Firma nu poate stabili un program mai lung.</p>
+  <h2>În Timeclocking</h2><p>Verifică manual programul salariaților sub 18 ani. Nu te baza pe o avertizare automată.</p>
+  <h2>Ce trebuie confirmat</h2><p>Cum se cumulează orele dacă tânărul are mai multe contracte. HG 600/2007 cere cumularea; confirmă cu HR cum obții informația.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 112 alin. (2), 124, 128, 134 alin. (2) și 147. HG 600/2007</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=35">Codul muncii, ediția din martie 2023, PDF p. 35</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/83571">HG 600/2007 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.rubinian.com/hg-600-2007-privind-protectia-tinerilor-la-locul-de-munca">HG 600/2007, text consolidat</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="ore-suplimentare" data-fisa="OT-90" data-cuvinte="overtime recuperare plată spor 75 90 zile compensare peste program">
+  <h1 tabindex="-1">Cât timp am să compensez orele suplimentare?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Ai 90 de zile calendaristice pentru timp liber plătit. Dacă nu se poate, orele se plătesc cu un spor de minimum 75%.</p>
+  <section class="example"><h2>Exemplu</h2><p>Lucrezi 2 ore suplimentare miercuri, 10.03.2027.</p><div class="tabel"><table><thead><tr><th scope="col">Data</th><th scope="col">Situația</th></tr></thead><tbody><tr><td>până la 08.06.2027</td><td>Se pot acorda 2 ore libere plătite. 08.06 este ziua 90.</td></tr><tr><td>din 09.06.2027</td><td>Dacă nu au fost acordate, orele sunt de plătit, cu spor.</td></tr></tbody></table></div></section>
+  <h2>Ce cere legea</h2><ul><li>Sunt suplimentare orele lucrate <strong>în afara duratei normale săptămânale</strong>, la cererea angajatorului.</li><li>Este nevoie de acordul salariatului, cu excepția forței majore și a lucrărilor urgente pentru prevenirea accidentelor.</li><li>Se compensează cu ore libere plătite în următoarele <strong>90 de zile calendaristice</strong>.</li><li>Dacă nu este posibil, sporul este de <strong>minimum 75%</strong> din salariul de bază.</li><li>Sunt interzise sub 18 ani. La part-time, vezi <a href="#timp-partial">timpul parțial</a>.</li><li>Amenda este de 1.500–3.000 lei de persoană.</li></ul>
+  <h2>Ce decide firma</h2><p>Un spor mai mare, cine aprobă orele și cum se păstrează acordul salariatului.</p>
+  <h2>În Timeclocking</h2><ul><li>Raportul <b>Ore suplimentare si compensare</b> arată soldul, orele în termen și cele cu termen depășit.</li><li>Marchează angajații cu un termen care expiră în 30 de zile.</li><li>O recuperare scade din sold. Se consumă întâi orele aflate în termen, de la cele mai vechi.</li><li>Orele din program lucrate în weekend și de sărbători apar separat și nu intră în sold.</li><li>Plata orelor cu termen depășit se stabilește cu salarizarea.</li></ul>
+  <h2>Ce trebuie confirmat</h2><ul><li><strong>Momentul plății.</strong> Art. 123 vorbește despre „luna următoare”, iar compensarea are 90 de zile.</li><li><strong>Ziua 90.</strong> Calculul de mai sus o consideră inclusă.</li><li><strong>Munca de sâmbătă</strong> peste 40 de ore. Regula se stabilește cu HR.</li></ul>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 120–123 și art. 260 alin. (1) lit. i)</dd><dt>Se aplică din</dt><dd>05.10.2021 pentru termenul de 90 de zile, OUG 117/2021.</dd><dt>Fișa</dt><dd>OT-90</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=37">Codul muncii, ediția din martie 2023, PDF p. 37</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/informatii-utile/codul-muncii/">REGES: sinteza Codului muncii</a> <span>Oficial, rezumat, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="munca-de-noapte" data-cuvinte="schimb tură noapte spor 25 22 06 nocturn">
+  <h1 tabindex="-1">Cum calculez orele de noapte?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Separă partea lucrată între 22:00 și 06:00, inclusiv după miezul nopții. Apoi verifică dacă există dreptul la spor.</p>
+  <section class="example"><h2>Exemplu</h2><p>De la 20:00 la 02:00, fără pauze, lucrezi 6 ore. Dintre ele, <strong>4 sunt de noapte</strong>.</p><p>De la 16:00 la 00:00 sunt numai 2 ore de noapte. Se înregistrează, dar nu dau automat sporul legal.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Munca de noapte este cea dintre 22:00 și 06:00.</li><li>Salariatul de noapte lucrează noaptea cel puțin 3 ore pe zi sau cel puțin 30% din timpul lunar.</li><li>La minimum 3 ore de noapte există <strong>fie</strong> un program mai scurt cu o oră, fără scăderea salariului, <strong>fie</strong> un spor de 25% din salariul de bază.</li><li>Durata medie este de cel mult 8 ore pe zi, pe cel mult 3 luni.</li><li>Este nevoie de examen medical gratuit, înainte și periodic.</li><li>Sub 18 ani este interzisă. Gravidele, lăuzele, mamele care alăptează și părintele unic nu pot fi obligați.</li></ul>
+  <h2>Ce decide firma</h2><p>Alegerea între program redus și spor, un spor mai mare și acordarea lui sub 3 ore.</p>
+  <h2>În Timeclocking</h2><p>Raportul <b>Ore de noapte</b> arată separat orele dintre 22:00 și 06:00 și zilele cu minimum 3 ore. Procentul plătit se aplică în salarizare.</p>
+  <h2>Ce trebuie confirmat</h2><p>Cum se cumulează sporul de noapte cu cel pentru ore suplimentare sau sărbători. Confirmă cu salarizarea.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 125–128</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată. Excepție: art. 128 alin. (2), modificat din 03.06.2024 prin Legea 161/2024.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=37">Codul muncii, ediția din martie 2023, PDF p. 37</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/informatii-utile/codul-muncii/">REGES: sinteza Codului muncii</a> <span>Oficial, rezumat, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="sarbatori-legale" data-fisa="SL-142" data-cuvinte="sărbătoare legală bobotează zile libere paște crăciun 1 mai 1 iunie 30 zile spor 100 punte">
+  <h1 tabindex="-1">Ce primesc dacă lucrez de sărbătoare?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Timp liber în următoarele 30 de zile. Dacă, din motive justificate, nu se poate, un spor de minimum 100%.</p>
+  <section class="example"><h2>Exemplu</h2><p>O secție cu foc continuu lucrează marți, 01.06.2027. Faci 8 ore din programul normal.</p><div class="tabel"><table><thead><tr><th scope="col">Data</th><th scope="col">Situația</th></tr></thead><tbody><tr><td>până la 01.07.2027</td><td>Se acordă 8 ore de timp liber. 01.07 este ziua 30.</td></tr><tr><td>după 01.07.2027</td><td>Dacă a existat un motiv justificat, se plătește sporul.</td></tr></tbody></table></div></section>
+  <h2>Ce cere legea</h2><ul><li>În zilele de sărbătoare legală nu se lucrează. Excepție fac unitățile sanitare și de alimentație publică și locurile unde activitatea nu se poate întrerupe.</li><li>Cine lucrează primește timp liber în <strong>30 de zile</strong>.</li><li>Altfel, sporul este de <strong>minimum 100%</strong> din salariul de bază, pentru munca din programul normal.</li><li>Amenda este de 5.000–10.000 lei.</li></ul><p><strong>Zilele din 2027:</strong> 1, 2, 6, 7 și 24 ianuarie; 30 aprilie; 1, 2 și 3 mai; 1, 20 și 21 iunie; 15 august; 30 noiembrie; 1, 25 și 26 decembrie. Vinerea Mare, Paștele și Rusaliile sunt după calendarul ortodox.</p>
+  <h2>Ce decide firma</h2><p>Un spor mai mare, zile libere în plus și cine lucrează în activitățile exceptate.</p>
+  <h2>În Timeclocking</h2><ul><li>Orele apar în coloana „Weekend si sarbatori”, împreună cu cele de weekend.</li><li><strong>Termenul de 30 de zile nu este calculat automat.</strong> Notează cine a lucrat, câte ore și până când primește liber.</li><li>Nu îl confunda cu cel de 90 de zile de la <a href="#ore-suplimentare">orele suplimentare</a>.</li></ul>
+  <h2>Ce trebuie confirmat</h2><ul><li>Cumulul cu alte sporuri.</li><li>Orele unei ture care trece de miezul nopții.</li><li>Salariații de alt cult au Vinerea Mare, Paștele și Rusaliile după calendarul lor. Verifică cine are alte date.</li></ul>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 139–142 și art. 260 alin. (1) lit. g)</dd><dt>Se aplică din</dt><dd>Art. 142: text identic în edițiile citite; data inițială nu a fost căutată. 6 și 7 ianuarie au fost adăugate prin Legea 52/2023.</dd><dt>Fișa</dt><dd>SL-142</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=40">Codul muncii, ediția din martie 2023, PDF p. 40</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/informatii-utile/codul-muncii/">REGES: sinteza Codului muncii</a> <span>Oficial, rezumat, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="repaus-zilnic" data-cuvinte="tură 12 24 schimburi odihnă ture repaus">
+  <h1 tabindex="-1">Când pot începe următoarea tură?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">După cel puțin 12 ore. În schimburi, după cel puțin 8 ore. După o zi de 12 ore de muncă, după 24 de ore.</p>
+  <section class="example"><h2>Exemplu</h2><p>Lucrezi 12 ore și termini luni la 19:00. Următoarea tură începe cel mai devreme marți la 19:00.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Între două zile de muncă sunt cel puțin <strong>12 ore consecutive</strong>.</li><li>La munca în schimburi, minimum <strong>8 ore</strong> între schimburi.</li><li>12 ore de muncă sunt urmate de <strong>24 de ore</strong> de repaus.</li></ul>
+  <h2>Ce decide firma</h2><p>Graficul turelor și un repaus mai mare. Excepția de 8 ore se aplică numai muncii în schimburi.</p>
+  <h2>În Timeclocking</h2><ul><li>Raportul <b>Timp de munca si repaus</b> arată repausul minim și câte repausuri au fost sub 12 ore.</li><li>Repausul de 24 de ore după 12 ore de muncă se verifică manual.</li></ul>
+  <h2>Ce trebuie confirmat</h2><p>Dacă un repaus de 8 ore între schimburi cere o compensare după dreptul european. Întreabă avocatul.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 115 alin. (2), 135 și 136</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=39">Codul muncii, ediția din martie 2023, PDF p. 39</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=36">Codul muncii, art. 115, PDF p. 36</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/informatii-utile/codul-muncii/">REGES: sinteza Codului muncii</a> <span>Oficial, rezumat, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="repaus-saptamanal" data-cuvinte="weekend sâmbătă duminică repaus cumulat 48 ore 14 zile">
+  <h1 tabindex="-1">Câte zile libere am pe săptămână?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">48 de ore consecutive, de regulă sâmbăta și duminica.</p>
+  <section class="example"><h2>Exemplu</h2><p>De luni la 08:00 până miercuri la 08:00 sunt 48 de ore consecutive.</p><p>Dacă lucrezi sâmbăta și duminica după grafic, primești aceste 48 de ore în alte zile și un spor stabilit în contract.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Repausul săptămânal este de <strong>48 de ore consecutive</strong>.</li><li>Poate fi mutat în alte zile prin contract colectiv sau regulament. Salariatul primește atunci un spor. <strong>Legea nu dă un procent minim.</strong></li><li>Cumularea repausului este o excepție: cel mult 14 zile de activitate continuă, cu autorizarea ITM și acordul sindicatului sau al reprezentanților.</li><li>La repausul cumulat, compensația este dublă, chiar dacă nu s-a depășit norma (ÎCCJ, Decizia 415/2025).</li></ul>
+  <h2>Ce decide firma</h2><p>Zilele de repaus și valoarea sporului de weekend, prin contractul colectiv sau individual.</p>
+  <h2>În Timeclocking</h2><p>Raportul <b>Timp de munca si repaus</b> arată câte zile la rând s-au lucrat. Sporul de weekend nu se aplică automat.</p>
+  <h2>Ce trebuie confirmat</h2><ul><li>Compensația dublă <strong>nu</strong> se extinde automat la orice sâmbătă lucrată.</li><li>Dacă cele 24 de ore după o tură de 12 ore se adaugă la repausul săptămânal. Întreabă avocatul.</li></ul>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 137. ÎCCJ, Decizia 415/2025</dd><dt>Se aplică din</dt><dd>11.05.2015 pentru art. 137 alin. (1), Legea 97/2015. 05.02.2026 pentru publicarea deciziei.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=39">Codul muncii, ediția din martie 2023, PDF p. 39</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://www.iccj.ro/2026/02/06/decizia-nr-415-din-24-noiembrie-2025-2/">ÎCCJ: Decizia 415/2025</a> <span>Oficial, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="concediu-odihna" data-cuvinte="co concedii vacanță sold concediu anual reportare 18 luni 20 zile">
+  <h1 tabindex="-1">Câte zile scad din sold?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Numai zilele lucrătoare. Sărbătorile legale în care nu se lucrează nu consumă concediul.</p>
+  <section class="example"><h2>Exemplu</h2><p>Iei concediu în săptămâna 29.11–03.12.2027, într-o firmă privată. 30 noiembrie și 1 decembrie sunt sărbători legale. Din sold scazi <strong>3 zile</strong>.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Minimul este de <strong>20 de zile lucrătoare</strong> pe an.</li><li>Concediul medical, de maternitate, paternal, de îngrijitor și absența pentru urgență familială se consideră timp lucrat la calculul dreptului.</li><li>Dacă intervine un concediu medical, concediul de odihnă se întrerupe.</li><li>La fracționare, o tranșă are cel puțin 10 zile lucrătoare neîntrerupte.</li><li>Zilele neefectuate se acordă în <strong>18 luni</strong>, începând cu anul următor. Plata în bani este permisă numai la încetarea contractului.</li></ul>
+  <h2>Ce decide firma</h2><p>Zile în plus față de minim, programarea și circuitul cererii.</p>
+  <h2>În Timeclocking</h2><ul><li><b>Concedii de odihna: sold</b> arată dreptul, zilele luate, programate și rămase.</li><li><b>Concedii de odihna: programare</b> arată zilele pe luni.</li></ul>
+  <h2>Ce trebuie confirmat</h2><p>Ce se întâmplă după 18 luni. ÎCCJ, Decizia 40/2026: compensarea în bani rămâne posibilă dacă angajatorul nu a oferit efectiv concediul, dar nu și dacă salariatul l-a refuzat. <strong>Nu șterge zile vechi fără acordul HR.</strong></p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 144–149. ÎCCJ, Decizia 40/2026</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată. Decizia 40/2026 a fost pronunțată la 09.03.2026.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=41">Codul muncii, ediția din martie 2023, PDF p. 41</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://www.iccj.ro/2026/03/09/minuta-deciziei-nr-40-din-9-martie-2026/">ÎCCJ: minuta Deciziei 40/2026</a> <span>Oficial, citit</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/informatii-utile/codul-muncii/">REGES: sinteza Codului muncii</a> <span>Oficial, rezumat, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="concediu-ingrijitor" data-cuvinte="îngrijire rudă părinte bolnav 5 zile ingrijitor">
+  <h1 tabindex="-1">Câte zile am pentru îngrijirea unei rude?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">5 zile lucrătoare pe an, la cerere scrisă, pentru o problemă medicală gravă. Nu se scad din concediul de odihnă.</p>
+  <section class="example"><h2>Exemplu</h2><p>Mama ta are o problemă medicală gravă. Ceri concediu de îngrijitor pentru 08.03–12.03.2027. Folosești 5 zile, adică tot dreptul pe 2027.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Se acordă pentru fiu, fiică, mamă, tată, soț sau soție ori pentru o persoană din aceeași gospodărie.</li><li>Durata este de <strong>5 zile lucrătoare pe an calendaristic</strong>.</li><li>Constituie vechime în muncă și nu se scade din concediul de odihnă.</li><li>Neacordarea se sancționează cu 4.000–8.000 lei.</li></ul>
+  <h2>Ce decide firma</h2><p>O durată mai mare, prin contract colectiv, și cui se predau documentele medicale.</p>
+  <h2>În Timeclocking</h2><p>Folosește numai tipul de cerere indicat de HR. Nu înregistra zilele drept concediu medical sau de odihnă. Urmărește manual limita de 5 zile.</p>
+  <h2>Ce trebuie confirmat</h2><p>Textul consolidat vorbește despre zile plătite. Cine suportă plata și în ce sumă se confirmă cu salarizarea.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 152^1</dd><dt>Se aplică din</dt><dd>22.10.2022, Legea 283/2022. Alin. (3) are o formă nouă din 25.05.2023, OUG 42/2023, care nu apare în ediția din martie 2023.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=44">Codul muncii, ediția din martie 2023, PDF p. 44</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="urgenta-familiala" data-cuvinte="absențe familie urgențe recuperare 152 2 accident 10 zile">
+  <h1 tabindex="-1">Cum înregistrez o absență de urgență?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Anunță angajatorul înainte să lipsești și stabiliți împreună cum recuperezi timpul.</p>
+  <section class="example"><h2>Exemplu</h2><p>Lipsești 2 ore pentru un accident în familie. Se înregistrează absența de 2 ore, apoi cele 2 ore recuperate la data stabilită. Orele de recuperare nu sunt ore suplimentare.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Se aplică situațiilor neprevăzute, cauzate de boală sau accident, când prezența ta imediată este indispensabilă.</li><li>Limita este de <strong>10 zile lucrătoare pe an calendaristic</strong>.</li><li>Timpul se <strong>recuperează integral</strong>. Modul de recuperare se stabilește de comun acord.</li><li>Perioada se consideră timp lucrat la calculul concediului de odihnă.</li></ul>
+  <h2>Ce decide firma</h2><p>Cum se face anunțul și cine aprobă planul de recuperare.</p>
+  <h2>În Timeclocking</h2><p>Folosește tipul de cerere indicat de HR. Verifică la final că orele recuperate nu apar ca ore suplimentare.</p>
+  <h2>Ce trebuie confirmat</h2><p>În cât timp trebuie recuperate orele. Legea lasă acest lucru la înțelegerea părților.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 152^2</dd><dt>Se aplică din</dt><dd>22.10.2022, Legea 283/2022.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=44">Codul muncii, ediția din martie 2023, PDF p. 44</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="concediu-paternal" data-cuvinte="tată naștere copil puericultură paternal 10 zile 15 zile">
+  <h1 tabindex="-1">Câte zile are tatăl la nașterea copilului?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">10 zile lucrătoare plătite, cerute în primele 8 săptămâni. Cu atestat de puericultură, încă 5 zile.</p>
+  <section class="example"><h2>Exemplu</h2><p>Copilul se naște la 01.03.2027. Tatăl cere 10 zile lucrătoare, de luni, 15.03, până vineri, 26.03.2027. Perioada este în primele 8 săptămâni.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Dreptul este de <strong>10 zile lucrătoare</strong> pentru fiecare nou-născut.</li><li>Cu atestatul de absolvire a cursului de puericultură se adaugă <strong>5 zile lucrătoare</strong>.</li><li>Se acordă la cerere, în primele 8 săptămâni de la naștere, pe baza certificatului de naștere.</li><li>Neacordarea se sancționează cu 4.000–8.000 lei.</li></ul>
+  <h2>Ce decide firma</h2><p>Circuitul cererii. Firma nu poate refuza dreptul dacă sunt îndeplinite condițiile.</p>
+  <h2>În Timeclocking</h2><p>Folosește tipul de cerere indicat de HR. Nu scădea zilele din concediul de odihnă.</p>
+  <h2>Ce trebuie confirmat</h2><p>Dacă toate cele 10 zile trebuie să se termine în primele 8 săptămâni sau este suficient să înceapă. Până la confirmare, planifică-le integral în acest interval.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Legea 210/1999. Codul muncii, art. 260 alin. (1) lit. u)</dd><dt>Se aplică din</dt><dd>29.08.2022, OUG 117/2022.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/20488">Legea 210/1999 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.rubinian.com/legea-210-1999-concediul-paternal">Legea 210/1999, text consolidat</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="maternitate-program" data-cuvinte="gravidă sarcină mamă alăptare dispensă consultații prenatale 16 ore">
+  <h1 tabindex="-1">Orele pentru consultații și alăptare sunt plătite?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Da. Ele nu trebuie să apară ca întârziere sau ore nemotivate.</p>
+  <section class="example"><h2>Exemplu</h2><p>O angajată cu normă de 8 ore alăptează un copil născut la 10.02.2027. Are două pauze plătite de câte o oră pe zi, până la 10.02.2028. Dacă este prezentă 6 ore și folosește ambele pauze, ziua este completă.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Gravidele au dispensă pentru consultații prenatale de cel mult <strong>16 ore pe lună</strong>, dacă investigațiile se pot face numai în timpul programului.</li><li>Mamele care alăptează au <strong>două pauze de câte o oră pe zi</strong>, până la un an al copilului. Drumul intră în pauză.</li><li>La cerere, pauzele se pot înlocui cu un program mai scurt cu două ore.</li><li>Drepturile salariale nu se reduc.</li></ul>
+  <h2>Ce decide firma</h2><p>Ce document se prezintă și cum se stabilesc orele.</p>
+  <h2>În Timeclocking</h2><p>Înregistrează orele cu tipul de cerere indicat de HR, ca să nu apară ca lipsă. Verifică ziua în evidența zilnică.</p>
+  <h2>Ce trebuie confirmat</h2><p>Tratamentul zilelor cu program incomplet din alte motive. Întreabă HR.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>OUG 96/2003, art. 15 și 17</dd><dt>Se aplică din</dt><dd>14.03.2004 pentru forma citită a art. 15 și 17 alin. (1), Legea 25/2004. Copia citită este consolidată la 21.12.2026.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/47216">OUG 96/2003 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.rubinian.com/oug-96-2003-privind-protectia-maternitatii-la-locurile-de-munca">OUG 96/2003, text consolidat</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="alte-zile-libere" data-cuvinte="evenimente deosebite căsătorie nuntă deces înmormântare FIV fertilizare donator sânge fără plată CFS">
+  <h1 tabindex="-1">Ce zile primesc pentru nuntă, deces sau donare de sânge?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Verifică regulamentul intern sau contractul colectiv. Codul muncii nu dă un număr de zile pentru evenimentele familiale.</p>
+  <section class="example"><h2>Exemplu</h2><p>Regulamentul firmei prevede 3 zile pentru deces în familie. Se înregistrează 3 zile plătite, separat de concediul de odihnă. Numărul din exemplu este o regulă de firmă, nu una legală.</p></section>
+  <h2>Ce cere legea</h2><ul><li><strong>Evenimente familiale:</strong> zile libere plătite, stabilite prin lege, contract colectiv sau regulament (art. 152).</li><li><strong>Fertilizare in vitro:</strong> 3 zile plătite pe an, una la puncție și două după embriotransfer (art. 147^1).</li><li><strong>Concediu fără plată:</strong> pentru interese personale, cu durata din contractul colectiv sau regulament (art. 153).</li><li><strong>Donare de sânge:</strong> zi liberă în ziua donării (HG 1364/2006).</li></ul>
+  <h2>Ce decide firma</h2><p>Evenimentele acceptate, numărul de zile și documentele cerute.</p>
+  <h2>În Timeclocking</h2><p>Alege tipul potrivit de cerere. Pentru concediul fără plată, vezi și <a href="#reges-suspendari">suspendarea în REGES</a>. Scrisoarea medicală se predă numai la HR.</p>
+  <h2>Ce trebuie confirmat</h2><p>Plata zilei de donare: sursele citite se contrazic. HR confirmă regula înainte de înregistrare.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 147^1, 152 și 153. HG 1364/2006</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată. HG 1364/2006 nu a fost citită la zi.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=43">Codul muncii, ediția din martie 2023, PDF p. 43</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/75645">HG 1364/2006 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="absente-nemotivate" data-cuvinte="nemotivat lipsă absent învoire întârziere sancțiune amendă disciplinar">
+  <h1 tabindex="-1">Ce fac dacă un angajat lipsește fără anunț?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Marchează lipsa ca de clarificat și află motivul. Nu trece direct la sancțiune și nu scădea o amendă din salariu.</p>
+  <section class="example"><h2>Exemplu</h2><p>Angajatul lipsește marți, fără anunț. Miercuri aduce un certificat medical pentru marți. Ziua se corectează în concediu medical, nu rămâne nemotivată.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Contractul <strong>poate</strong> fi suspendat pentru absențe nemotivate, în condițiile din contractul colectiv, individual sau regulament.</li><li>Absențele nemotivate se scad din vechimea în muncă.</li><li><strong>Amenzile disciplinare sunt interzise.</strong></li><li>Sancțiunile cer cercetare disciplinară prealabilă, cu excepția avertismentului scris.</li></ul>
+  <h2>Ce decide firma</h2><p>Cine contactează angajatul, după cât timp absența devine nemotivată și când se suspendă contractul.</p>
+  <h2>În Timeclocking</h2><p><b>Verificare inainte de inchidere</b> arată zilele lucrătoare fără prezență și fără cerere. Rezolvă-le înainte de export.</p>
+  <h2>Ce trebuie confirmat</h2><p>Neplata orelor nelucrate este diferită de o amendă, dar încadrarea fiecărui caz se verifică cu HR. Pentru registru, vezi <a href="#reges-suspendari">suspendarea în REGES</a>.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 16 alin. (6), 51 alin. (2), 249 și 251</dd><dt>Se aplică din</dt><dd>Text identic în ediția oficială din martie 2023 și în copia consolidată la 27.04.2026. Data inițială de aplicare nu a fost căutată.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=19">Codul muncii, ediția din martie 2023, PDF p. 19</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="concediu-medical" data-cuvinte="cm boală certificat medical adeverință serie număr în continuare inițial spital">
+  <h1 tabindex="-1">Cum înregistrez un concediu medical?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Introdu certificatul cu seria, numărul, codul și perioada exactă. Toate zilele se marchează drept concediu medical.</p>
+  <section class="example"><h2>Exemplu</h2><p>Certificatul acoperă 08.02–12.02.2027. Introduci perioada întreagă. Nu ștergi prima zi, chiar dacă indemnizația se reduce cu o zi. <a href="#medical-zi-neplatita">Vezi de ce</a>.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Certificatul de concediu medical este documentul pe baza căruia se plătește indemnizația.</li><li>Se prezintă plătitorului <strong>cel târziu la data de 5</strong> a lunii următoare celei pentru care a fost acordat.</li><li>În REGES, suspendarea se transmite în <strong>3 zile lucrătoare</strong> de la înregistrarea certificatului la angajator.</li></ul>
+  <h2>Ce decide firma</h2><p>Cui se predă certificatul și cum se anunță absența. Șeful de echipă are nevoie numai de informația „absent”, nu de cod sau diagnostic.</p>
+  <h2>În Timeclocking</h2><ul><li>Introdu întâi certificatul inițial, apoi pe cel în continuare.</li><li>La un certificat în continuare, bifează <b>In continuare</b> și verifică <b>Data inceput CM</b>: trebuie să fie data certificatului inițial.</li><li>Dacă un cod de pe certificat nu apare în listă, <strong>nu alege altul</strong>. Anunță HR.</li><li>Raportul <b>Concedii medicale</b> arată certificatele și datele care le lipsesc.</li><li>Indemnizația se calculează în salarizare, nu în pontaj.</li></ul>
+  <h2>Ce trebuie confirmat</h2><p>Termenul în care salariatul anunță boala. Nu l-am confirmat în textul de lege citit; urmează regulamentul intern.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>OUG 158/2005, art. 36. HG 295/2025, art. 5 alin. (1) lit. e)</dd><dt>Se aplică din</dt><dd>Data inițială a art. 36 nu a fost căutată. HG 295/2025 este în vigoare din 31.03.2025.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/66305">OUG 158/2005 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.rubinian.com/oug-158-2005-privind-concediile-si-indemnizatiile-de-asigurari-sociale-de-sanatate">OUG 158/2005, text consolidat</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/295995">HG 295/2025 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://startupcafe.ro/wp-content/uploads/2025/03/Monitorul-Oficial-Partea-I-nr.-279.pdf">HG 295/2025, copie a Monitorului Oficial 279/2025</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="medical-zi-neplatita" data-fisa="CM-EP" data-cuvinte="prima zi neplătită cm medical episod spitalizare internare pns oncologic reducere cod 06 cod 09">
+  <h1 tabindex="-1">Se scade o zi la fiecare certificat?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Nu. Se scade o singură zi pentru un episod de boală fără întrerupere, oricâte certificate are. Există și excepții.</p>
+  <section class="example"><h2>Exemplu</h2><div class="tabel"><table><thead><tr><th scope="col">Certificat</th><th scope="col">Perioada</th><th scope="col">Zile reduse</th></tr></thead><tbody><tr><td>Inițial</td><td>08.02–12.02.2027</td><td>1: luni, 08.02</td></tr><tr><td>În continuare</td><td>13.02–19.02.2027</td><td>0</td></tr></tbody></table></div><p>Este un singur episod, deci o singură zi redusă.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Pentru certificatele eliberate între <strong>01.02.2026 și 31.12.2027</strong>, indemnizația se calculează cu o zi mai puțin.</li><li>La un concediu fără întrerupere, pentru același episod sau complicațiile lui, se scade <strong>o singură zi</strong>.</li><li>De regulă, angajatorul suportă zilele 2–6, apoi plătește fondul de sănătate.</li><li>Ziua redusă rămâne stagiu de asigurare.</li></ul><p><strong>Fără reducere</strong>, la concediile acordate din 01.06.2026:</p><ul><li>maternitate și risc maternal;</li><li>îngrijirea pacientului cu afecțiuni oncologice;</li><li>bolnavi incluși în programele naționale de sănătate;</li><li>bolnavi tratați în regim de spitalizare.</li></ul><p>Îngrijirea copilului bolnav și urgența (cod 06) fără spitalizare <strong>nu</strong> sunt pe lista excepțiilor.</p>
+  <h2>Ce decide firma</h2><p>Nimic despre reducere: regula este legală. Firma stabilește numai cum se predau certificatele.</p>
+  <h2>În Timeclocking</h2><ul><li>Leagă certificatul în continuare de cel inițial. Vezi <a href="#concediu-medical">cum se înregistrează</a>.</li><li>Anunță salarizarea separat despre spitalizare și mențiunea „PNS” din certificat.</li><li>Pontajul nu calculează reducerea.</li></ul>
+  <h2>Ce trebuie confirmat</h2><ul><li><strong>Certificatele din februarie–mai 2026.</strong> Regula „o zi pe episod” este în vigoare din 18.05.2026, iar excepțiile din 01.06.2026. Pentru perioada anterioară, întreabă salarizarea.</li><li><strong>Zi lucrătoare sau calendaristică.</strong> Ordonanța spune „o zi”; Declarația 112 menționează o zi lucrătoare.</li></ul>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>OUG 91/2025, art. II, modificat prin Legea 64/2026</dd><dt>Se aplică din</dt><dd>01.02.2026–31.12.2027. Excepțiile se aplică din 01.06.2026.</dd><dt>Fișa</dt><dd>CM-EP</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/310545">Legea 64/2026 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://scjubv.ro/wp-content/uploads/2026/05/LEGE-nr-64_2026.pdf">Legea 64/2026, textul actului</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocumentAfis/306237">OUG 91/2025 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.infodosar.ro/monitorul-oficial/guvernul/11949-ordonanta-de-urgenta-91-2025">OUG 91/2025, copie după Monitorul Oficial</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://static.anaf.ro/static/10/Anaf/legislatie/OPANAF_605_2026.pdf">ANAF: Ordinul 605/2026, Declarația 112</a> <span>Oficial, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="medical-coduri" data-cuvinte="cod boală 01 02 03 04 05 06 07 08 09 10 12 13 14 15 16 17 51 91 92 procent indemnizație copil bolnav maternitate cm">
+  <h1 tabindex="-1">Ce înseamnă codul de pe certificat?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Codul arată motivul concediului și procentul indemnizației. Se copiază exact de pe certificat.</p>
+  <section class="example"><h2>Exemplu</h2><p>Certificatul are codul 09, pentru un copil de 10 ani. Este corect: limita este de 12 ani. Procentul este de 85%, iar calculul îl face salarizarea.</p></section>
+  <h2>Ce cere legea</h2><p>Procente citite în OUG 158/2005:</p><div class="tabel"><table><thead><tr><th scope="col">Cod</th><th scope="col">Situația</th><th scope="col">Procent</th></tr></thead><tbody><tr><td>01</td><td>Boală obișnuită</td><td>55%, 65% sau 75%</td></tr><tr><td>06</td><td>Urgență medico-chirurgicală</td><td>100%</td></tr><tr><td>08</td><td>Sarcină și lăuzie</td><td>85%</td></tr><tr><td>09</td><td>Copil bolnav până la 12 ani; cu handicap, până la 18 ani</td><td>85%</td></tr><tr><td>91</td><td>Copil cu afecțiuni grave, până la 18 ani</td><td>85%</td></tr><tr><td>15</td><td>Risc maternal</td><td>75%</td></tr><tr><td>17</td><td>Îngrijirea pacientului oncologic</td><td>85%</td></tr></tbody></table></div><p>La codul 01: 55% până la 7 zile, 65% între 8 și 14 zile, 75% peste 15 zile, pentru certificatele din 01.08.2025.</p>
+  <h2>Ce decide firma</h2><p>Nimic despre coduri sau procente. Firma stabilește cine are acces la ele.</p>
+  <h2>În Timeclocking</h2><p>Alege codul de pe certificat. Descrierea din listă poate fi mai veche decât legea: contează codul și certificatul, nu vârsta din descriere. Dacă ai o neconcordanță, anunță HR.</p>
+  <h2>Ce trebuie confirmat</h2><ul><li><strong>Numerotarea codurilor</strong> a fost citită într-un proiect CNAS din decembrie 2026. Ordinul în vigoare trebuie confirmat.</li><li><strong>Ziua 15 la codul 01.</strong> Textul spune „peste 15 zile”. Întreabă salarizarea.</li></ul>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>OUG 158/2005, art. 17, 18, 25, 26, 30 și 31</dd><dt>Se aplică din</dt><dd>01.08.2025 pentru procentele de la codul 01, Legea 141/2025. 26.06.2023 pentru limita de 12 ani, Legea 179/2023.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/66305">OUG 158/2005 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.rubinian.com/oug-158-2005-privind-concediile-si-indemnizatiile-de-asigurari-sociale-de-sanatate">OUG 158/2005, text consolidat</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://cnas.ro/wp-content/uploads/2026/12/Referat-aprobare-Ordin-formular-concediu-electronic_1.pdf">CNAS: proiectul certificatului electronic, decembrie 2026</a> <span>Document oficial, dar numai proiect; citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="reges-ce-contine" data-cuvinte="reges revisal registru salariați extras contract online">
+  <h1 tabindex="-1">Se trimite pontajul în REGES?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Nu. În REGES-ONLINE se transmit contractul și modificările lui, nu orele lucrate zilnic.</p>
+  <section class="example"><h2>Exemplu</h2><p>Programul unui angajat trece de la 8 la 6 ore pe zi. <strong>Modificarea</strong> se transmite în registru. Orele lucrate în fiecare zi rămân în pontaj.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Registrul conține datele salariatului, funcția, tipul și durata contractului, locul de muncă, <strong>durata și repartizarea timpului de muncă</strong>, salariul și sporurile.</li><li>Conține și suspendările, detașările, transferul și încetarea.</li><li>REGES-ONLINE a înlocuit Revisal după 31.12.2025.</li><li>Salariatul își poate vedea datele și poate descărca un extras.</li></ul>
+  <h2>Ce decide firma</h2><p>Cine transmite datele și cine le verifică. Obligația rămâne a angajatorului.</p>
+  <h2>În Timeclocking</h2><p>Timeclocking <strong>nu transmite</strong> date în REGES-ONLINE. Folosește pontajul ca să observi ce trebuie anunțat: program schimbat, concediu medical, absențe.</p>
+  <h2>Ce trebuie confirmat</h2><p>HG 295/2025 este contestată în instanță. O hotărâre nedefinitivă a anulat-o, dar registrul se folosește în continuare. Următorul termen cunoscut la ÎCCJ este 04.02.2027.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>HG 295/2025, art. 4. Codul muncii, art. 34</dd><dt>Se aplică din</dt><dd>31.03.2025. Trecerea de la Revisal s-a încheiat la 31.12.2025.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://reges.inspectiamuncii.ro/">Portalul REGES-ONLINE</a> <span>Oficial, citit</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/stiri-si-noutati-legislative/inspectia-muncii/">REGES: noutăți legislative</a> <span>Oficial, citit</span></li>
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/295995">HG 295/2025 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://startupcafe.ro/wp-content/uploads/2025/03/Monitorul-Oficial-Partea-I-nr.-279.pdf">HG 295/2025, copie a Monitorului Oficial 279/2025</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://mmuncii.gov.ro/sprijin-pentru-angajatori-termenul-de-inscriere-in-reges-online-prelungit-pana-la-data-de-31-decembrie-2025/">Ministerul Muncii: trecerea la REGES-ONLINE</a> <span>Oficial, citit</span></li>
+    <li><a href="https://startupcafe.ro/trecerea-la-reges-online-hg-care-a-introdus-noul-sistem-in-locul-revisal-anulata-in-prima-instanta-ce-trebuie-sa-stie-angajatorii-100540">Contestarea HG 295/2025, articol de presă</a> <span>Sursă secundară</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="reges-termene" data-cuvinte="termen reges transmitere angajare modificare salariu încetare revisal zile lucrătoare">
+  <h1 tabindex="-1">Până când transmit o modificare în REGES?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">De cele mai multe ori, cel târziu în ziua anterioară. Salariul are 20 de zile lucrătoare.</p>
+  <section class="example"><h2>Exemplu</h2><p>Un angajat începe lucrul luni, 08.03.2027. Contractul se transmite cel târziu duminică, 07.03. Practic, fă-o vineri, 05.03.</p></section>
+  <h2>Ce cere legea</h2><div class="tabel"><table><thead><tr><th scope="col">Evenimentul</th><th scope="col">Termenul</th></tr></thead><tbody><tr><td>Contract nou</td><td>ziua anterioară începerii activității</td></tr><tr><td>Funcție, tip, durată, loc, program</td><td>ziua anterioară modificării</td></tr><tr><td>Salariu și sporuri</td><td>20 de zile lucrătoare</td></tr><tr><td>Modificare prin hotărâre judecătorească</td><td>10 zile lucrătoare de la luarea la cunoștință</td></tr><tr><td>Date de identificare, handicap</td><td>3 zile lucrătoare de la înregistrarea documentului</td></tr><tr><td>Suspendare</td><td>ziua anterioară; vezi <a href="#reges-suspendari">excepțiile</a></td></tr><tr><td>Detașare</td><td>ziua anterioară</td></tr><tr><td>Transfer</td><td>5 zile lucrătoare</td></tr><tr><td>Încetare</td><td>data încetării</td></tr><tr><td>Corectarea unei erori</td><td>data la care a fost observată</td></tr></tbody></table></div><p>Contractul netransmis înainte de începere înseamnă muncă nedeclarată.</p>
+  <h2>Ce decide firma</h2><p>Un termen intern mai scurt, ca să rămână timp pentru verificare.</p>
+  <h2>În Timeclocking</h2><p>Anunță persoana care lucrează în REGES înainte să schimbi norma sau programul în pontaj. Timeclocking nu calculează aceste termene.</p>
+  <h2>Ce trebuie confirmat</h2><p>Cum se numără zilele lucrătoare: din ziua următoare sau din aceeași zi. Până la confirmare, transmite cât mai devreme.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>HG 295/2025, art. 5. Codul muncii, art. 16 și 260</dd><dt>Se aplică din</dt><dd>31.03.2025.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/295995">HG 295/2025 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://startupcafe.ro/wp-content/uploads/2025/03/Monitorul-Oficial-Partea-I-nr.-279.pdf">HG 295/2025, copie a Monitorului Oficial 279/2025</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/">Portalul REGES-ONLINE</a> <span>Oficial, citit</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/521316/523496/20260112_COMUNICAT+MUNCA+NEDECLARATA+01.2026.pdf/35df8a29-b7a3-4a33-854b-b6042fb55ba3">Inspecția Muncii: munca nedeclarată, ianuarie 2026</a> <span>Oficial, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="reges-suspendari" data-cuvinte="suspendare reges medical fără plată nemotivate forță majoră 3 zile corecție istoric">
+  <h1 tabindex="-1">Când transmit o suspendare în REGES?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Regula este ziua anterioară. Pentru concediu medical, absențe nemotivate și forță majoră, termenul este de 3 zile lucrătoare.</p>
+  <section class="example"><h2>Exemplu</h2><div class="tabel"><table><thead><tr><th scope="col">Situația</th><th scope="col">Cel târziu</th></tr></thead><tbody><tr><td>Concediu fără plată de luni, 08.02.2027</td><td>duminică, 07.02.2027</td></tr><tr><td>Certificat medical înregistrat luni, 08.02.2027</td><td>joi, 11.02.2027</td></tr><tr><td>Suspendare pentru absențe nemotivate, joi, 29.04.2027</td><td>joi, 06.05.2027</td></tr></tbody></table></div><p>La ultimul rând, 30 aprilie și 1–3 mai nu sunt zile lucrătoare. Numărătoarea începe din ziua următoare.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Suspendarea și încetarea ei se transmit <strong>cel târziu în ziua anterioară</strong>.</li><li>La concediul medical: <strong>3 zile lucrătoare</strong> de la înregistrarea certificatului la angajator.</li><li>La absențe nemotivate și forță majoră: 3 zile lucrătoare de la data suspendării.</li><li>Munca în timpul suspendării se sancționează cu 20.000 lei de persoană, cel mult 200.000 lei.</li><li>O suspendare netransmisă: 3.000–5.000 lei.</li></ul>
+  <h2>Ce decide firma</h2><p>Când se suspendă contractul pentru absențe nemotivate. O absență nu suspendă singură contractul.</p>
+  <h2>În Timeclocking</h2><ul><li><b>Verificare inainte de inchidere</b> semnalează „Prezenta intr-o zi cu cerere”. Verifică imediat aceste zile.</li><li>În REGES, o suspendare activă se corectează din <b>Contracte → Suspendare → Corecție suspendare</b>. Una mai veche se corectează din istoricul contractului.</li></ul>
+  <h2>Ce trebuie confirmat</h2><p>Modul de numărare a zilelor lucrătoare. Exemplul trebuie confirmat de HR.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>HG 295/2025, art. 5 alin. (1) lit. e). Codul muncii, art. 260 alin. (1) lit. e^2)</dd><dt>Se aplică din</dt><dd>31.03.2025.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/295995">HG 295/2025 pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://startupcafe.ro/wp-content/uploads/2025/03/Monitorul-Oficial-Partea-I-nr.-279.pdf">HG 295/2025, copie a Monitorului Oficial 279/2025</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/ajutor/intrebari-frecvente/">REGES: întrebări frecvente</a> <span>Oficial, citit</span></li>
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="control-itm" data-cuvinte="itm inspector control amendă muncă nedeclarată documente">
+  <h1 tabindex="-1">Ce pregătesc pentru un control?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Evidența zilnică a orelor pentru perioada cerută și documentele care o susțin.</p>
+  <section class="example"><h2>Exemplu</h2><p>Inspectorul cere evidența pentru luna noiembrie. Prezinți raportul zilnic cu ora de început și de sfârșit, plus pontările și cererile pe care se bazează. Un tabel cu „8” în fiecare zi nu este suficient.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Evidența orelor se ține la locul de muncă și se prezintă la cerere.</li><li>Inspecția Muncii cere evidența reală a orelor lucrate. Foaia centralizatoare trebuie să se bazeze pe documente primare.</li><li>Munca fără contract scris: 40.000 lei de persoană, cel mult 1.000.000 lei, din 18.12.2025.</li></ul>
+  <h2>Ce decide firma</h2><p>Cine prezintă documentele și unde se păstrează.</p>
+  <h2>În Timeclocking</h2><ul><li>Rulează <b>Verificare inainte de inchidere</b> și rezolvă pontările incomplete.</li><li>Deschide <b>Evidenta zilnica a orelor</b> pentru perioada cerută.</li><li>Verifică separat angajații part-time, orele din concedii și repausul.</li><li><strong>Nu modifica orele</strong> ca să pară conforme. Explică abaterile.</li></ul>
+  <h2>Ce trebuie confirmat</h2><p>Clarificarea Inspecției Muncii comentează o formă mai veche a art. 119. Principiul rămâne util, dar cere confirmare.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 119 și 260</dd><dt>Se aplică din</dt><dd>13.04.2018 pentru art. 119. 18.12.2025 pentru amenda de 40.000 lei, Legea 239/2025.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=36">Codul muncii, ediția din martie 2023, PDF p. 36</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/606948/47538922/Clarificari+privind+obligatia+angajatorului+de+a+tine+evidenta+.pdf/595c318a-9ece-4163-baaf-d7bf83169cec">Inspecția Muncii: clarificări despre evidența orelor</a> <span>Oficial, citit; comentează o formă anterioară a art. 119</span></li>
+    <li><a href="https://reges.inspectiamuncii.ro/ajutor/intrebari-frecvente/">REGES: întrebări frecvente</a> <span>Oficial, citit</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/521316/523496/20260112_COMUNICAT+MUNCA+NEDECLARATA+01.2026.pdf/35df8a29-b7a3-4a33-854b-b6042fb55ba3">Inspecția Muncii: munca nedeclarată, ianuarie 2026</a> <span>Oficial, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="date-personale" data-cuvinte="gdpr confidențialitate amprentă biometric gps cameră cnp acces medical">
+  <h1 tabindex="-1">Cine poate vedea datele din pontaj?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Numai cine are nevoie de ele la muncă. Codul medical este dată de sănătate și are acces separat.</p>
+  <section class="example"><h2>Exemplu</h2><p>Șeful de echipă vede că un coleg este „absent” între 08.02 și 12.02.2027. Nu vede codul de boală și nu primește certificatul.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Datele de sănătate și cele biometrice au protecție specială (GDPR, art. 9).</li><li>La monitorizarea electronică sau video sunt necesare un motiv justificat, informarea prealabilă și consultarea sindicatului sau a reprezentanților.</li><li>Înregistrările din monitorizare se păstrează cel mult 30 de zile, cu excepții justificate.</li><li>La 25.09.2026, ANSPDCP a anunțat o amendă pentru pontaj cu <strong>amprentă</strong>.</li></ul>
+  <h2>Ce decide firma</h2><p>Drepturile de acces, nota de informare și procedura pentru cererile salariaților.</p>
+  <h2>În Timeclocking</h2><ul><li>Folosește contul tău, nu unul comun.</li><li>Nu trimite capturi cu nume, CNP sau coduri medicale când ceri ajutor.</li><li>Nu exporta mai multe date decât sunt necesare.</li></ul>
+  <h2>Ce trebuie confirmat</h2><p>Orice pontaj cu fotografie, GPS sau date biometrice cere analiza unui specialist înainte de folosire.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Regulamentul (UE) 2016/679, art. 5, 6 și 9. Legea 190/2018, art. 5</dd><dt>Se aplică din</dt><dd>25.05.2018 pentru Regulament. 2018 pentru Legea 190/2018.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://eur-lex.europa.eu/legal-content/RO/TXT/?uri=CELEX:32016R0679">Regulamentul (UE) 2016/679, EUR-Lex</a> <span>Oficial. Pagina nu a putut fi citită automat</span></li>
+    <li><a href="https://www.dataprotection.ro/servlet/ViewDocument?id=1520">ANSPDCP: Legea 190/2018</a> <span>Oficial, citit</span></li>
+    <li><a href="https://www.dataprotection.ro/?page=Comunicat_Presa_25_09_2026&amp;lang=ro">ANSPDCP: comunicat din 25.09.2026</a> <span>Oficial, citit</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="pastrare-documente" data-cuvinte="arhivare arhivă ștergere 5 ani 50 ani state salarii păstrez">
+  <h1 tabindex="-1">Cât timp păstrez pontajul?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Nu am găsit un termen legal expres pentru pontaj. Nu șterge nimic până când firma nu are o regulă aprobată.</p>
+  <section class="example"><h2>Exemplu</h2><p>Statele de salarii din 2025 se păstrează 5 ani, de la 1 iulie 2026. Termenul ajunge la <strong>1 iulie 2031</strong>. Pontajul care le susține se păstrează cel puțin la fel, ca măsură de prudență.</p></section>
+  <h2>Ce cere legea</h2><ul><li>Statele de salarii și documentele justificative se păstrează <strong>5 ani</strong>, de la 1 iulie a anului următor.</li><li>În transportul rutier există o regulă separată pentru evidența timpului de lucru.</li></ul>
+  <h2>Ce decide firma</h2><p>Termenul pentru pontaj, cine aprobă ștergerea și oprirea ei în caz de litigiu.</p>
+  <h2>În Timeclocking</h2><p>Lunile vechi rămân disponibile. Nu cere ștergerea lor fără aprobarea scrisă a HR.</p>
+  <h2>Ce trebuie confirmat</h2><ul><li><strong>Documentele dinainte de 2023.</strong> Sursele diferă: 5 sau 50 de ani. Până la avizul unui avocat, nu se șterg.</li><li><strong>Pontajul.</strong> Termenul de 5 ani este o recomandare de prudență, nu o regulă găsită în lege.</li></ul>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Legea contabilității 82/1991, art. 25</dd><dt>Se aplică din</dt><dd>15.01.2023, Legea 36/2023.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/263884">Legea 36/2023, modificarea Legii contabilității, Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.rubinian.com/legea-82-1991-legea-contabilitatii">Legea 82/1991, text consolidat</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="inchidere-luna" data-cuvinte="închid lună export salarizare verificare redeschidere final de lună corectat">
+  <h1 tabindex="-1">Ce verific înainte să închid luna?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Rezolvă întâi problemele „De corectat”, apoi analizează-le pe cele „De verificat”. Închide luna la final.</p>
+  <section class="example"><h2>Exemplu</h2><p>Raportul arată o pontare incompletă la 12.11.2026. Ceri ora corectă, o introduci și rulezi din nou verificarea. Abia apoi închizi luna noiembrie.</p></section>
+  <h2>Ce cere legea</h2><p>Legea nu prevede o „închidere” a lunii. Ea cere însă o evidență zilnică reală, disponibilă la control. Vezi <a href="#pontaj-zilnic">pontajul zilnic</a>.</p>
+  <h2>Ce decide firma</h2><p>Data închiderii, cine o face și cine aprobă redeschiderea.</p>
+  <h2>În Timeclocking</h2><ol><li>Verifică dacă pontajul este importat până în ultima zi.</li><li>Deschide Personal &gt; Rapoarte HR &gt; <b>Verificare inainte de inchidere</b>.</li><li>Corectează pontările incomplete, zilele fără prezență și fără cerere și prezențele din concedii.</li><li>Verifică certificatele medicale și orele suplimentare.</li><li>Rulează din nou verificarea.</li><li>În Pontaj, alege <b>Inchide luna...</b></li><li>Trimite exportul la salarizare și compară totalurile.</li></ol><p>O lună închisă se poate redeschide cu <b>Redeschide luna...</b> Motivul este obligatoriu și rămâne în <b>Jurnalul inchiderilor de luna</b>.</p>
+  <h2>Ce trebuie confirmat</h2><p>Denumirile pot diferi în versiunea instalată la firma ta.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Codul muncii, art. 119. Restul este procedură de lucru</dd><dt>Se aplică din</dt><dd>Procedură de lucru, fără dată legală de aplicare.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=36">Codul muncii, ediția din martie 2023, PDF p. 36</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <article id="rapoarte-hr" data-cuvinte="rapoarte listă raport export excel statistică">
+  <h1 tabindex="-1">Ce raport folosesc?</h1>
+  <p class="stare" data-stare="in_verificare"><b>În verificare</b> Citit în surse la <time datetime="2026-12-23">23.12.2026</time>. Neaprobat încă de HR sau avocat.</p>
+  <p class="lead">Alege după întrebare. Toate rapoartele se află în Personal &gt; Rapoarte HR.</p>
+  <section class="example"><h2>Exemplu</h2><p>Vrei să știi cui îi expiră timpul liber pentru ore suplimentare. Deschizi <b>Ore suplimentare si compensare</b> și cauți rândurile marcate.</p></section>
+  <h2>Ce cere legea</h2><p>Nu există o listă legală de rapoarte. Obligatoriu este conținutul evidenței zilnice. Vezi <a href="#control-itm">controlul ITM</a>.</p>
+  <h2>Ce decide firma</h2><p>Cine are acces la rapoarte și cât de des se verifică.</p>
+  <h2>În Timeclocking</h2><div class="tabel"><table><thead><tr><th scope="col">Întrebarea</th><th scope="col">Raportul</th></tr></thead><tbody><tr><td>Ce trebuie corectat?</td><td>Verificare inainte de inchidere</td></tr><tr><td>Când a început și a terminat fiecare?</td><td>Evidenta zilnica a orelor</td></tr><tr><td>Ce ore sunt de compensat?</td><td>Ore suplimentare si compensare</td></tr><tr><td>Câte ore s-au lucrat noaptea?</td><td>Ore de noapte</td></tr><tr><td>Se respectă repausul și cele 48 de ore?</td><td>Timp de munca si repaus</td></tr><tr><td>Cine a întârziat?</td><td>Intarzieri si plecari devreme</td></tr><tr><td>Câte zile de concediu au rămas?</td><td>Concedii de odihna: sold</td></tr><tr><td>Când sunt planificate concediile?</td><td>Concedii de odihna: programare</td></tr><tr><td>Ce certificate medicale există?</td><td>Concedii medicale</td></tr><tr><td>Câte absențe are un departament?</td><td>Absente pe departamente</td></tr><tr><td>Cine a venit și cine a plecat?</td><td>Angajari si plecari</td></tr><tr><td>Cât de des se schimbă personalul?</td><td>Fluctuatia personalului</td></tr><tr><td>Ce vechime are fiecare?</td><td>Vechime si aniversari</td></tr><tr><td>Cine a închis sau a redeschis luna?</td><td>Jurnalul inchiderilor de luna</td></tr></tbody></table></div>
+  <h2>Ce trebuie confirmat</h2><p>Denumirile pot diferi în versiunea instalată la firma ta.</p>
+  <footer>
+   <h2>Temei și surse</h2>
+   <dl><dt>Temei</dt><dd>Ghid de utilizare. Pentru evidența orelor: Codul muncii, art. 119</dd><dt>Se aplică din</dt><dd>Ghid de utilizare, fără dată legală de aplicare.</dd></dl>
+   <ul class="surse">
+    <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647">Codul muncii pe Portalul Legislativ</a> <span>Oficial, forma la zi. Portalul nu a putut fi citit automat</span></li>
+    <li><a href="https://www.inspectiamuncii.ro/documents/558066/58123041/codul%2Bmuncii%2Bdin%2B24%2Bianuarie%2B2003.pdf/74898488-ba66-483c-a185-1eab00d43892?version=1.0#page=36">Codul muncii, ediția din martie 2023, PDF p. 36</a> <span>Oficial, ediție veche, citit</span></li>
+    <li><a href="https://legislatie.info/acte/128647/codul-muncii-2003-legea-nr-53-2003">Codul muncii, consolidare din 27.04.2026</a> <span>Copie neoficială, citită</span></li>
+   </ul>
+  </footer>
+ </article>
+ <a href="#q" class="back">Înapoi la căutare</a>
+ </main>
+</div>
+
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const q=get("q"),nav=get("cuprins"),lista=get("lista"),hits=get("hits"),menu=get("menu");
+const articole=[...document.querySelectorAll("article")];
+const wide=matchMedia("(min-width:54rem)");
+let curent=articole[0];
+
+/* Starea se scrie într-un singur loc: data-stare din fiecare fișă.
+   O fișă fără numele și data aprobării rămâne „În verificare”. */
+const NUME={in_verificare:"În verificare",aprobat:"Aprobat",depasit:"Verificare depășită"};
+function stare(art){
+ const s=art.querySelector(".stare");
+ if(!s||s.dataset.stare!=="aprobat"||!s.dataset.aprobatDe) return "in_verificare";
+ const zi=new Date(s.dataset.aprobatLa+"T00:00:00");
+ if(isNaN(zi)||zi>new Date()) return "in_verificare";
+ zi.setFullYear(zi.getFullYear()+1);
+ return zi<new Date()?"depasit":"aprobat";
+}
+const fise=articole.filter(a=>!("ghid" in a.dataset));
+const titlu=a=>lista.querySelector('a[href="#'+a.id+'"]').textContent;
+for(const a of fise){
+ const s=a.querySelector(".stare"),v=stare(a);
+ s.dataset.stare=v;
+ s.querySelector("b").textContent=NUME[v];
+ const r=document.createElement("tr"),l=document.createElement("a"),e=document.createElement("span");
+ l.href="#"+a.id; l.textContent=titlu(a);
+ e.className="eticheta"; e.dataset.stare=v; e.textContent=NUME[v];
+ r.insertCell().append(l); r.insertCell().append(e);
+ get("stadiu").querySelector("tbody").append(r);
+}
+const aprobate=fise.filter(a=>stare(a)==="aprobat").length;
+get("rezumat").textContent=(aprobate?aprobate+" din "+fise.length+" fișe sunt aprobate.":"Nicio fișă nu este aprobată încă.")+" Total: "+fise.length+".";
+get("stadiu").hidden=false;
+
+/* Căutare: fără diacritice, cu forme apropiate ale cuvintelor. */
+const norm=s=>s.toLowerCase().replace(/(\d)\^(\d)/g,"$1sup$2").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const LEGATURA=new Set("a al ale am ar are as ati au ca cand care cat cata cate ce cei cele cu cum da daca de din doar dupa e ei ele este eu fac face fi fie i ii il imi in intr intre isi iti la le lor lui ma mai mea mele meu mi mie mult nu o ori pana pe pentru pot poate prin sa sau se si sunt te trebuie tu un unde unei unui va vreau".split(" "));
+const FINALE=["urilor","ului","elor","ilor","ează","eaza","iile","are","ate","ile","ele","ez","at","ul","ii","ea","le","ei","a","e","i","u"];
+function radacina(w){
+ if(w.length<5||/\d/.test(w)) return w;
+ const f=FINALE.find(x=>w.endsWith(x)&&w.length-x.length>=4);
+ return f?w.slice(0,-f.length):w;
+}
+const are=(text,w)=>w.length<4||/\d/.test(w)?(" "+text+" ").includes(" "+w+" "):(" "+text).includes(" "+w);
+const index=articole.map(a=>({a,zone:[
+ [8,norm(titlu(a)+" "+a.id)],
+ [5,norm(a.dataset.cuvinte+" "+(a.dataset.fisa||""))],
+ [4,norm(a.querySelector("h1").textContent)],
+ [3,norm(a.querySelector("dl dd")?.textContent||"")],
+ [1,norm(a.textContent)]
+]}));
+function cauta(text){
+ const toate=norm(text).split(" ").filter(Boolean);
+ let w=toate.filter(x=>!LEGATURA.has(x)).map(radacina);
+ if(!w.length) w=toate;
+ const r=index.map(({a,zone})=>{
+  let n=0,scor=0;
+  for(const x of w){
+   const z=zone.filter(([,t])=>are(t,x));
+   if(z.length){n++;scor+=z.reduce((s,[p])=>s+p,0)}
+  }
+  return {a,n,scor};
+ }).filter(x=>x.n).sort((x,y)=>y.n-x.n||y.scor-x.scor);
+ const exact=r.filter(x=>x.n===w.length);
+ return {exact:!!exact.length,lista:(exact.length?exact:r.filter(x=>x.n>=w.length/2).slice(0,5)).map(x=>x.a)};
+}
+
+function deschide(da){
+ nav.hidden=!wide.matches&&!da;
+ menu.setAttribute("aria-expanded",String(!nav.hidden));
+ menu.textContent=nav.hidden?"Arată subiectele":"Ascunde subiectele";
+}
+function marcheaza(){
+ for(const l of nav.querySelectorAll("a")){
+  if(l.hash==="#"+curent.id) l.setAttribute("aria-current","page"); else l.removeAttribute("aria-current");
+ }
+}
+function filtreaza(){
+ const activ=!!norm(q.value);
+ lista.hidden=activ; hits.hidden=!activ; hits.replaceChildren();
+ if(!activ){get("count").textContent=fise.length+" subiecte"; marcheaza(); return}
+ const r=cauta(q.value);
+ for(const a of r.lista){
+  const li=document.createElement("li"),l=document.createElement("a"),s=document.createElement("span");
+  l.href="#"+a.id; l.textContent=titlu(a); s.textContent=a.querySelector("h1").textContent;
+  l.append(s); li.append(l); hits.append(li);
+ }
+ get("count").textContent=!r.lista.length?"Niciun rezultat. Încearcă un cuvânt mai scurt, de exemplu „pauză”.":
+  !r.exact?"Nicio potrivire exactă. Cele mai apropiate:":r.lista.length===1?"Un rezultat":r.lista.length+" rezultate";
+ marcheaza();
+}
+function arata(muta){
+ let cheie=location.hash.slice(1);
+ try{cheie=decodeURIComponent(cheie)}catch{}
+ if(cheie==="reader"||cheie==="q") return;
+ const gasit=articole.find(a=>a.id===cheie||a.dataset.fisa===cheie.toUpperCase());
+ curent.classList.remove("activ");
+ curent=gasit||articole[0];
+ curent.classList.add("activ");
+ get("lipsa").hidden=!cheie||!!gasit;
+ document.title=titlu(curent)+" · Timeclocking GTMC";
+ q.value=""; filtreaza(); deschide(false);
+ const l=lista.querySelector("[aria-current]");
+ if(wide.matches&&l){
+  const c=l.closest("aside"),sus=l.getBoundingClientRect().top-c.getBoundingClientRect().top;
+  if(sus<150||sus>c.clientHeight-60) c.scrollTop+=sus-c.clientHeight/2;
+ }
+ if(muta) curent.querySelector("h1").focus({preventScroll:true});
+ if(muta||cheie) (wide.matches?get("reader"):gasit?curent:get("reader")).scrollIntoView({block:"start"});
+}
+menu.onclick=()=>deschide(nav.hidden);
+wide.onchange=()=>deschide(false);
+q.oninput=()=>{filtreaza();deschide(true)};
+q.onkeydown=e=>{
+ if(e.key==="Escape"){e.preventDefault();q.value="";filtreaza();deschide(false)}
+ if(e.key==="Enter"&&!e.isComposing) hits.querySelector("a")?.click();
+};
+nav.onclick=e=>{
+ const l=e.target.closest("a");
+ if(l&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&l.hash===location.hash){e.preventDefault();arata(true)}
+};
+document.querySelector(".back").onclick=e=>{e.preventDefault();q.focus();deschide(true)};
+addEventListener("hashchange",()=>arata(true));
+arata(false);
+</script>
+</body>
+</html>
