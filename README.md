@@ -8,7 +8,10 @@ Draftul din 23.12.2026 este public la <https://liviunastasescu.github.io/timeclo
 
 - Secțiunea „În Timeclocking” este actualizată în toate cele 30 de fișe.
 - A apărut fișa `reguli-de-calcul`: opțiunile firmei și trecerea la un export nou.
-- A apărut fișa `fereastra-pontaj`: încărcarea automată a lunii, culorile, legenda și majusculele din Excelul pontajului. Sunt acum 32 de fișe.
+- A apărut fișa `fereastra-pontaj`: încărcarea automată a lunii, culorile, legenda și majusculele din Excelul pontajului.
+- A apărut fișa `documente-hr`: fereastra „Date lipsa” și ce se completează la fiecare document. Sunt acum 33 de fișe.
+- Concediul de odihnă: fără drept introdus, soldul rămâne gol; minimul legal este numai informativ.
+- REGES: la concediul medical, raportul numără de la data eliberării certificatului.
 - Ghidul explică etichetele și cum recunoști versiunea nouă.
 - „Ce trebuie confirmat” spune și ce variantă folosește aplicația până la răspuns.
 - Regulile legale, exemplele, ID-urile și sursele existente nu s-au schimbat. S-au adăugat două linkuri oficiale: structura Declarației 112 (ANAF) și Codul muncii cu textul din 27.04.2026 (Ministerul Muncii).
@@ -72,7 +75,7 @@ Aplicația poate deschide direct o fișă, prin adresa manualului urmată de ID.
 | Concediul medical | `concediu-medical`, `medical-zi-neplatita`, `medical-coduri` |
 | REGES-ONLINE | `reges-ce-contine`, `reges-termene`, `reges-suspendari` |
 | Control și date | `control-itm`, `date-personale`, `pastrare-documente` |
-| Lucrul în Timeclocking | `fereastra-pontaj`, `inchidere-luna`, `reguli-de-calcul`, `rapoarte-hr` |
+| Lucrul în Timeclocking | `fereastra-pontaj`, `inchidere-luna`, `reguli-de-calcul`, `rapoarte-hr`, `documente-hr` |
 
 Exemplu: `index.html#ore-suplimentare`. Merg și codurile fișelor: `#EV-119`, `#OT-90`, `#PT-105`, `#SL-142`, `#CM-EP`.
 
