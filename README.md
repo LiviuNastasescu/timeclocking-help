@@ -1,6 +1,26 @@
 # Timeclocking GTMC · Manual de pontaj
 
-Draft pentru revizuire. **Nicio fișă nu este aprobată și manualul nu este publicat.**
+Draft pentru revizuire. **Nicio fișă nu este aprobată.**
+
+Draftul din 23.12.2026 este public la <https://liviunastasescu.github.io/timeclocking-help/>. Descrie și versiunea nouă a aplicației, care poate să nu fie încă instalată la toți clienții.
+
+## Ce s-a schimbat la 23.12.2026
+
+- Secțiunea „În Timeclocking” este actualizată în toate cele 30 de fișe.
+- A apărut fișa `reguli-de-calcul`: opțiunile firmei și trecerea la un export nou. Sunt acum 31 de fișe.
+- Ghidul explică etichetele și cum recunoști versiunea nouă.
+- „Ce trebuie confirmat” spune și ce variantă folosește aplicația până la răspuns.
+- Regulile legale, exemplele, ID-urile și sursele existente nu s-au schimbat. S-au adăugat două linkuri oficiale: structura Declarației 112 (ANAF) și Codul muncii cu textul din 27.04.2026 (Ministerul Muncii).
+
+## Etichetele din „În Timeclocking”
+
+| Eticheta | Înseamnă | În cod |
+|---|---|---|
+| fără etichetă | Valabil și în versiunile mai vechi, cu denumiri care pot diferi | – |
+| În versiunea nouă | Funcționează după actualizare | `<h3 class="tip" data-tip="nou">` |
+| Oprit implicit | Nu lucrează până nu o pornește firma | `<h3 class="tip" data-tip="oprit">` |
+
+Ce nu este sigur stă numai la „Ce trebuie confirmat”. După ce toți clienții au versiunea nouă, eticheta „În versiunea nouă” se poate scoate.
 
 ## Deschidere
 
@@ -13,7 +33,7 @@ Pagina nu încarcă resurse externe și nu colectează date. Dacă JavaScript es
 1. Citește „Ce trebuie confirmat”. Acolo sunt întrebările pentru HR, avocat sau salarizare.
 2. Deschide linkul către Portalul Legislativ și compară articolul cu textul fișei. Portalul a blocat citirea automată, deci **forma la zi nu a fost verificată acolo**.
 3. Verifică exemplul și datele.
-4. Verifică secțiunea „În Timeclocking” în versiunea instalată la client.
+4. Verifică secțiunea „În Timeclocking” în aplicație. Pentru textul cu etichetă, folosește versiunea nouă.
 
 ## Cum aprobi o fișă
 
@@ -51,24 +71,23 @@ Aplicația poate deschide direct o fișă, prin adresa manualului urmată de ID.
 | Concediul medical | `concediu-medical`, `medical-zi-neplatita`, `medical-coduri` |
 | REGES-ONLINE | `reges-ce-contine`, `reges-termene`, `reges-suspendari` |
 | Control și date | `control-itm`, `date-personale`, `pastrare-documente` |
-| Lucrul în Timeclocking | `inchidere-luna`, `rapoarte-hr` |
+| Lucrul în Timeclocking | `inchidere-luna`, `reguli-de-calcul`, `rapoarte-hr` |
 
 Exemplu: `index.html#ore-suplimentare`. Merg și codurile fișelor: `#EV-119`, `#OT-90`, `#PT-105`, `#SL-142`, `#CM-EP`.
 
-## Înainte de publicare
+## Înainte de publicarea finală
 
 1. Aprobă fișele sau decide dacă publici manualul cu fișe „În verificare”.
-2. Șterge „Draft în revizuire” din antet și linia `noindex`, dacă manualul trebuie găsit de motoarele de căutare.
-3. Actualizează lista sărbătorilor legale pentru anul nou.
-4. Caută „pauza de masa”, „art 119”, „noapte”, „cod 06” și „reges suspendare”.
-5. Verifică pe telefon și pe calculator.
+2. Verifică ce clienți au versiunea nouă. Cei care nu o au folosesc numai textul fără etichetă.
+3. Șterge „Draft în revizuire” din antet și linia `noindex`, dacă manualul trebuie găsit de motoarele de căutare.
+4. Actualizează lista sărbătorilor legale pentru anul nou.
+5. Caută „pauza de masa”, „art 119”, „noapte”, „cod 06”, „reges suspendare” și „export ciel”.
+6. Verifică pe telefon și pe calculator.
 
-## Publicare pe GitHub Pages, după aprobare
+## Actualizarea pe GitHub Pages, după verificare
 
-1. Creează un repository separat pentru manual.
-2. Adaugă **numai** `index.html` și, dacă vrei, `README.md`. Nu încărca tot folderul: fișierele `.log` sunt interne.
-3. Deschide Settings → Pages.
-4. Alege Deploy from a branch, apoi `main` și `/ (root)`.
-5. Apasă Save și verifică adresa publică și câteva ancore.
+1. În repository-ul manualului, înlocuiește **numai** `index.html` și, dacă vrei, `README.md`. Nu încărca tot folderul: fișierele `.log` sunt interne.
+2. Așteaptă publicarea, apoi reîncarcă pagina fără cache (Ctrl+F5).
+3. Verifică adresa publică și câteva ancore, inclusiv `#reguli-de-calcul`.
 
 [Documentația GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
